@@ -361,179 +361,242 @@
 
     <!-- TAB 1: HOME (Existing Hero, Photo Insert, Counter, Love Note, Gallery) -->
     <div id="tab-home" class="dashboard-tab flex-1 flex flex-col">
-    <!-- GRAND HERO SECTION: MALAKING PANGALAN + MAIN PHOTO INSERT -->
-    <section class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-10 flex flex-col items-center text-center animate-fade-in-up">
+      <!-- GRAND HERO SECTION: MALAKING PANGALAN + MAIN PHOTO INSERT -->
+      <section class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-10 flex flex-col items-center text-center animate-fade-in-up">
 
-      <!-- Romantic Script Eyebrow -->
-      <p data-i18n="heroEyebrow" class="font-display italic text-2xl sm:text-3xl text-[var(--champagne)] mb-1">
-        Ang Aming Love Story
-      </p>
-
-      <!-- MALAKING PANGALAN NAMIN (Giant Glowing Champagne/Rose-Gold Name Banner) -->
-      <h1 class="font-display text-6xl sm:text-8xl md:text-9xl font-bold tracking-wider rose-gold-text leading-none my-2">
-        AL &amp; JOYCE
-      </h1>
-
-      <div class="flex items-center justify-center gap-3 my-2">
-        <span class="h-[1px] w-10 sm:w-24 bg-gradient-to-r from-transparent to-[var(--champagne)]"></span>
-        <p data-i18n="heroSubtitle" class="font-display italic text-base sm:text-2xl text-[var(--champagne)] tracking-wide">
-          AL-GERON &amp; JOYCE • December 7, 2025
+        <!-- Romantic Script Eyebrow -->
+        <p data-i18n="heroEyebrow" class="font-display italic text-2xl sm:text-3xl text-[var(--champagne)] mb-1">
+          Ang Aming Love Story
         </p>
-        <span class="h-[1px] w-10 sm:w-24 bg-gradient-to-l from-transparent to-[var(--champagne)]"></span>
-      </div>
 
-      <!-- FEATURED COUPLE PHOTO INSERT FRAME -->
-      <div class="w-full max-w-3xl mt-7 glass-maroon rounded-3xl p-3 sm:p-5 rose-border-glow animate-float-slow">
-        <div class="relative w-full rounded-2xl overflow-hidden bg-gradient-to-b from-[#3d0917] to-[#120206] border border-roseGold/35 min-h-[280px] sm:min-h-[420px] flex flex-col items-center justify-center">
+        <!-- MALAKING PANGALAN NAMIN (Giant Glowing Champagne/Rose-Gold Name Banner) -->
+        <h1 class="font-display text-6xl sm:text-8xl md:text-9xl font-bold tracking-wider rose-gold-text leading-none my-2">
+          AL &amp; JOYCE
+        </h1>
 
-          <!-- Uploaded Couple Photo (Uncropped contain by default, toggleable to cover) -->
-          <img
-            id="hero-photo-preview"
-            alt="AL & JOYCE Featured Photo"
-            class="w-full max-h-[560px] object-contain hidden rounded-xl transition-all duration-300"
-          />
+        <div class="flex items-center justify-center gap-3 my-2">
+          <span class="h-[1px] w-10 sm:w-24 bg-gradient-to-r from-transparent to-[var(--champagne)]"></span>
+          <p data-i18n="heroSubtitle" class="font-display italic text-base sm:text-2xl text-[var(--champagne)] tracking-wide">
+            AL-GERON &amp; JOYCE • December 7, 2025
+          </p>
+          <span class="h-[1px] w-10 sm:w-24 bg-gradient-to-l from-transparent to-[var(--champagne)]"></span>
+        </div>
 
-          <!-- Romantic Placeholder Frame before photo is inserted -->
-          <div id="hero-photo-placeholder" class="py-12 px-6 flex flex-col items-center justify-center text-center">
-            <div class="w-20 h-20 rounded-full bg-maroonGlow/60 border border-roseGold/50 flex items-center justify-center mb-4 shadow-lg">
-              <svg class="w-10 h-10 text-roseGold" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-              </svg>
+        <!-- FEATURED COUPLE PHOTO INSERT FRAME -->
+        <div class="w-full max-w-3xl mt-7 glass-maroon rounded-3xl p-3 sm:p-5 rose-border-glow animate-float-slow">
+          <div class="relative w-full rounded-2xl overflow-hidden bg-gradient-to-b from-[#3d0917] to-[#120206] border border-roseGold/35 min-h-[280px] sm:min-h-[420px] flex flex-col items-center justify-center">
+
+            <!-- Uploaded Couple Photo (Uncropped contain by default, toggleable to cover) -->
+            <img
+              id="hero-photo-preview"
+              alt="AL & JOYCE Featured Photo"
+              class="w-full max-h-[560px] object-contain hidden rounded-xl transition-all duration-300"
+            />
+
+            <!-- Romantic Placeholder Frame before photo is inserted -->
+            <div id="hero-photo-placeholder" class="py-12 px-6 flex flex-col items-center justify-center text-center">
+              <div class="w-20 h-20 rounded-full bg-maroonGlow/60 border border-roseGold/50 flex items-center justify-center mb-4 shadow-lg">
+                <svg class="w-10 h-10 text-roseGold" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <h2 data-i18n="placeholderTitle" class="font-serif text-xl sm:text-2xl text-roseGoldLight font-semibold">
+                Insert Your Favorite Photo Together
+              </h2>
+              <p data-i18n="placeholderDesc" class="text-xs sm:text-sm text-roseGold/75 max-w-md mt-2">
+                Tap the button below to upload a picture of AL &amp; JOYCE. It stays saved automatically in your browser.
+              </p>
             </div>
-            <h2 data-i18n="placeholderTitle" class="font-serif text-xl sm:text-2xl text-roseGoldLight font-semibold">
-              Insert Your Favorite Photo Together
-            </h2>
-            <p data-i18n="placeholderDesc" class="text-xs sm:text-sm text-roseGold/75 max-w-md mt-2">
-              Tap the button below to upload a picture of AL &amp; JOYCE. It stays saved automatically in your browser.
+          </div>
+
+          <!-- Photo Controls Bar -->
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
+            <div class="text-left">
+              <p data-i18n="featuredLabel" class="text-xs uppercase tracking-widest text-roseGold/70">Featured Keepsake Photo</p>
+              <p data-i18n="featuredQuote" class="text-sm font-serif italic text-roseGoldLight">“You are my favorite chapter, today and always.”</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- Uncropped (Contain) vs Full-Frame (Cover) Toggle -->
+              <button
+                type="button"
+                id="fit-toggle-btn"
+                class="hidden px-3.5 py-2.5 rounded-xl bg-maroonRich/90 hover:bg-maroonGlow border border-roseGold/45 text-xs font-semibold text-roseGoldLight transition cursor-pointer"
+              >
+                <span data-i18n="fitUncropped">View: Uncropped</span>
+              </button>
+
+              <label
+                for="hero-photo-input"
+                class="cursor-pointer px-4 py-2.5 rounded-xl btn-rosegold text-xs sm:text-sm font-bold flex items-center gap-2"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                </svg>
+                <span data-i18n="uploadHeroBtn">Insert / Change Photo</span>
+              </label>
+              <input id="hero-photo-input" type="file" accept="image/*" class="hidden" />
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE LOVE COUNTER & EDITABLE MESSAGE CARDS -->
+        <div class="w-full max-w-3xl grid grid-cols-1 md:grid-cols-2 gap-5 mt-8 text-left">
+
+          <!-- Days Together Counter Card -->
+          <div class="glass-maroon rounded-2xl p-6 rose-border-glow flex flex-col justify-between">
+            <div>
+              <span data-i18n="counterEyebrow" class="text-xs uppercase tracking-[0.2em] text-roseGold/75 font-semibold">
+                Since December 7, 2025
+              </span>
+              <h3 data-i18n="counterTitle" class="font-serif text-2xl text-roseGoldLight font-bold mt-1">
+                Days Together
+              </h3>
+            </div>
+
+            <div class="my-5 flex items-baseline gap-3">
+              <span id="days-counter" class="font-display text-5xl sm:text-6xl font-black rose-gold-text">
+                0
+              </span>
+              <span data-i18n="counterUnit" class="text-sm uppercase tracking-widest text-roseGoldLight/85 font-semibold">
+                Days of Love
+              </span>
+            </div>
+
+            <p data-i18n="counterSubtext" class="text-xs text-roseGold/75">
+              Every single day is a new memory written for AL &amp; JOYCE.
+            </p>
+          </div>
+
+          <!-- Editable Dedication / Love Note Card -->
+          <div class="glass-maroon rounded-2xl p-6 rose-border-glow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span data-i18n="noteEyebrow" class="text-xs uppercase tracking-[0.2em] text-roseGold/75 font-semibold">
+                  Love Letter / Dedication
+                </span>
+                <button
+                  id="save-note-btn"
+                  data-i18n="saveNoteBtn"
+                  class="text-xs px-3 py-1 rounded-full bg-maroonGlow border border-roseGold/45 text-roseGoldLight hover:bg-roseGoldDark/40 transition cursor-pointer"
+                >
+                  Save Note
+                </button>
+              </div>
+              <textarea
+                id="love-note-text"
+                rows="4"
+                class="mt-3 w-full rounded-xl bg-obsidian/70 border border-roseGold/30 p-3 text-sm text-roseGoldLight leading-relaxed focus:outline-none focus:border-roseGold resize-none"
+              ></textarea>
+            </div>
+            <p data-i18n="noteHint" class="text-[11px] text-roseGold/65 mt-2">
+              Personalize your message above and tap “Save Note”.
             </p>
           </div>
         </div>
 
-        <!-- Photo Controls Bar -->
-        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
-          <div class="text-left">
-            <p data-i18n="featuredLabel" class="text-xs uppercase tracking-widest text-roseGold/70">Featured Keepsake Photo</p>
-            <p data-i18n="featuredQuote" class="text-sm font-serif italic text-roseGoldLight">“You are my favorite chapter, today and always.”</p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <!-- Uncropped (Contain) vs Full-Frame (Cover) Toggle -->
-            <button
-              type="button"
-              id="fit-toggle-btn"
-              class="hidden px-3.5 py-2.5 rounded-xl bg-maroonRich/90 hover:bg-maroonGlow border border-roseGold/45 text-xs font-semibold text-roseGoldLight transition cursor-pointer"
-            >
-              <span data-i18n="fitUncropped">View: Uncropped</span>
-            </button>
-
-            <label
-              for="hero-photo-input"
-              class="cursor-pointer px-4 py-2.5 rounded-xl btn-rosegold text-xs sm:text-sm font-bold flex items-center gap-2"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
-              </svg>
-              <span data-i18n="uploadHeroBtn">Insert / Change Photo</span>
-            </label>
-            <input id="hero-photo-input" type="file" accept="image/*" class="hidden" />
-          </div>
-        </div>
-      </div>
-
-      <!-- LIVE LOVE COUNTER & EDITABLE MESSAGE CARDS -->
-      <div class="w-full max-w-3xl grid grid-cols-1 md:grid-cols-2 gap-5 mt-8 text-left">
-
-        <!-- Days Together Counter Card -->
-        <div class="glass-maroon rounded-2xl p-6 rose-border-glow flex flex-col justify-between">
-          <div>
-            <span data-i18n="counterEyebrow" class="text-xs uppercase tracking-[0.2em] text-roseGold/75 font-semibold">
-              Since December 7, 2025
-            </span>
-            <h3 data-i18n="counterTitle" class="font-serif text-2xl text-roseGoldLight font-bold mt-1">
-              Days Together
-            </h3>
-          </div>
-
-          <div class="my-5 flex items-baseline gap-3">
-            <span id="days-counter" class="font-display text-5xl sm:text-6xl font-black rose-gold-text">
-              0
-            </span>
-            <span data-i18n="counterUnit" class="text-sm uppercase tracking-widest text-roseGoldLight/85 font-semibold">
-              Days of Love
-            </span>
-          </div>
-
-          <p data-i18n="counterSubtext" class="text-xs text-roseGold/75">
-            Every single day is a new memory written for AL &amp; JOYCE.
-          </p>
-        </div>
-
-        <!-- Editable Dedication / Love Note Card -->
-        <div class="glass-maroon rounded-2xl p-6 rose-border-glow flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between">
-              <span data-i18n="noteEyebrow" class="text-xs uppercase tracking-[0.2em] text-roseGold/75 font-semibold">
-                Love Letter / Dedication
-              </span>
-              <button
-                id="save-note-btn"
-                data-i18n="saveNoteBtn"
-                class="text-xs px-3 py-1 rounded-full bg-maroonGlow border border-roseGold/45 text-roseGoldLight hover:bg-roseGoldDark/40 transition cursor-pointer"
-              >
-                Save Note
-              </button>
+        <!-- MINI GALLERY: EXTRA PHOTOS INSERT -->
+        <div class="w-full max-w-3xl mt-8 glass-maroon rounded-3xl p-6 rose-border-glow text-left">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 data-i18n="galleryTitle" class="font-serif text-xl sm:text-2xl text-roseGoldLight font-bold">
+                Our Cherished Memories
+              </h3>
+              <p data-i18n="gallerySubtitle" class="text-xs text-roseGold/75">Add up to 3 favorite snapshots together.</p>
             </div>
-            <textarea
-              id="love-note-text"
-              rows="4"
-              class="mt-3 w-full rounded-xl bg-obsidian/70 border border-roseGold/30 p-3 text-sm text-roseGoldLight leading-relaxed focus:outline-none focus:border-roseGold resize-none"
-            ></textarea>
+            <label
+              for="gallery-photo-input"
+              data-i18n="addMemoryBtn"
+              class="cursor-pointer px-4 py-2 rounded-xl bg-maroonGlow hover:bg-roseGoldDark/40 border border-roseGold/50 text-xs font-semibold text-roseGoldLight transition"
+            >
+              + Add Photo
+            </label>
+            <input id="gallery-photo-input" type="file" accept="image/*" class="hidden" />
           </div>
-          <p data-i18n="noteHint" class="text-[11px] text-roseGold/65 mt-2">
-            Personalize your message above and tap “Save Note”.
-          </p>
-        </div>
-      </div>
 
-      <!-- MINI GALLERY: EXTRA PHOTOS INSERT -->
-      <div class="w-full max-w-3xl mt-8 glass-maroon rounded-3xl p-6 rose-border-glow text-left">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div>
-            <h3 data-i18n="galleryTitle" class="font-serif text-xl sm:text-2xl text-roseGoldLight font-bold">
-              Our Cherished Memories
-            </h3>
-            <p data-i18n="gallerySubtitle" class="text-xs text-roseGold/75">Add up to 3 favorite snapshots together.</p>
+          <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <!-- Populated dynamically via JS -->
           </div>
-          <label
-            for="gallery-photo-input"
-            data-i18n="addMemoryBtn"
-            class="cursor-pointer px-4 py-2 rounded-xl bg-maroonGlow hover:bg-roseGoldDark/40 border border-roseGold/50 text-xs font-semibold text-roseGoldLight transition"
-          >
-            + Add Photo
-          </label>
-          <input id="gallery-photo-input" type="file" accept="image/*" class="hidden" />
         </div>
-
-        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <!-- Populated dynamically via JS -->
-        </div>
-      </div>
-    </section>
+      </section>
     </div>
 
-    <!-- TAB 2: ANNIVERSARY (Empty Container — Dito mo ilalagay ang HTML) -->
-    <section id="tab-anniversary" class="dashboard-tab hidden flex-1 w-full max-w-5xl mx-auto px-4 sm:px-8 py-6">
-      <!-- PASTE YOUR ANNIVERSARY HTML HERE -->
+    <!-- TAB 2: ANNIVERSARY -->
+    <section id="tab-anniversary" class="dashboard-tab hidden flex-1 w-full max-w-6xl mx-auto px-2 sm:px-6 py-4">
+      <div class="glass-maroon rounded-3xl p-2 sm:p-4 rose-border-glow overflow-hidden">
+        <div class="flex items-center justify-between gap-2 px-3 py-2 mb-2 border-b border-roseGold/20">
+          <span class="text-xs font-bold uppercase tracking-wider text-champagne">
+            1st Anniversary Keepsake
+          </span>
+          <a
+            href="anniversary.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[11px] font-semibold text-roseGoldLight hover:text-champagne underline"
+          >
+            Open Full Page ↗
+          </a>
+        </div>
+        <iframe
+          id="anniversary-iframe"
+          data-src="anniversary.html"
+          title="AL &amp; JOYCE Anniversary"
+          loading="lazy"
+          class="w-full min-h-[1000px] rounded-2xl border border-roseGold/25 bg-obsidian"
+        ></iframe>
+      </div>
     </section>
 
-    <!-- TAB 3: MONTHLY BUDGET TRACKER (Empty Container — Dito mo ilalagay ang HTML) -->
-    <section id="tab-budget" class="dashboard-tab hidden flex-1 w-full max-w-5xl mx-auto px-4 sm:px-8 py-6">
-      <!-- PASTE YOUR MONTHLY BUDGET TRACKER HTML HERE -->
+    <!-- TAB 3: MONTHLY BUDGET TRACKER -->
+    <section id="tab-budget" class="dashboard-tab hidden flex-1 w-full max-w-6xl mx-auto px-2 sm:px-6 py-4">
+      <div class="glass-maroon rounded-3xl p-2 sm:p-4 rose-border-glow overflow-hidden">
+        <div class="flex items-center justify-between gap-2 px-3 py-2 mb-2 border-b border-roseGold/20">
+          <span class="text-xs font-bold uppercase tracking-wider text-champagne">
+            Monthly &amp; Cut-Off Budget Tracker
+          </span>
+          <a
+            href="monthlybudget.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[11px] font-semibold text-roseGoldLight hover:text-champagne underline"
+          >
+            Open Full Page ↗
+          </a>
+        </div>
+        <iframe
+          id="budget-iframe"
+          data-src="monthlybudget.html"
+          title="AL &amp; JOYCE Monthly Budget Tracker"
+          loading="lazy"
+          class="w-full min-h-[1150px] rounded-2xl border border-roseGold/25 bg-obsidian"
+        ></iframe>
+      </div>
     </section>
 
-    <!-- TAB 4: MEAL PLANNER (Empty Container — Dito mo ilalagay ang HTML) -->
-    <section id="tab-meal" class="dashboard-tab hidden flex-1 w-full max-w-5xl mx-auto px-4 sm:px-8 py-6">
-      <!-- PASTE YOUR MEAL PLANNER HTML HERE -->
+    <!-- TAB 4: MEAL PLANNER -->
+    <section id="tab-meal" class="dashboard-tab hidden flex-1 w-full max-w-6xl mx-auto px-2 sm:px-6 py-4">
+      <div class="glass-maroon rounded-3xl p-2 sm:p-4 rose-border-glow overflow-hidden">
+        <div class="flex items-center justify-between gap-2 px-3 py-2 mb-2 border-b border-roseGold/20">
+          <span class="text-xs font-bold uppercase tracking-wider text-champagne">
+            Weekly Meal Planner &amp; Palengke
+          </span>
+          <a
+            href="meal-planner.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[11px] font-semibold text-roseGoldLight hover:text-champagne underline"
+          >
+            Open Full Page ↗
+          </a>
+        </div>
+        <iframe
+          id="meal-iframe"
+          data-src="meal-planner.html"
+          title="AL &amp; JOYCE Meal Planner"
+          loading="lazy"
+          class="w-full min-h-[1100px] rounded-2xl border border-roseGold/25 bg-obsidian"
+        ></iframe>
+      </div>
     </section>
 
     <!-- Footer -->
@@ -705,12 +768,10 @@
     function applyLanguage() {
       document.documentElement.lang = currentLang === 'taglish' ? 'tl' : 'en';
 
-      // Update toggle badges
       document.querySelectorAll('.lang-badge-text').forEach((el) => {
         el.textContent = t('badge');
       });
 
-      // Update all data-i18n text elements
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
         if (key === 'fitUncropped') {
@@ -720,20 +781,17 @@
         }
       });
 
-      // Update input placeholders
       const userField = document.getElementById('username');
       const passField = document.getElementById('password');
       if (userField) userField.placeholder = t('usernamePlaceholder');
       if (passField) passField.placeholder = t('passwordPlaceholder');
 
-      // Update default love note only if user hasn't customized & saved their own
       const savedCustomNote = localStorage.getItem('al_joyce_love_note');
       const noteArea = document.getElementById('love-note-text');
       if (!savedCustomNote && noteArea) {
         noteArea.value = t('defaultNote');
       }
 
-      // Re-render gallery labels in active language
       renderGallery();
     }
 
@@ -977,7 +1035,6 @@
     const eyeClosedIcon = document.getElementById('eye-closed-icon');
     const logoutBtn = document.getElementById('logout-btn');
 
-    // Toggle Password Visibility (View / Hide Password)
     togglePasswordBtn.addEventListener('click', () => {
       const isPassword = passwordInput.type === 'password';
       passwordInput.type = isPassword ? 'text' : 'password';
@@ -1044,7 +1101,6 @@
     // 8. INITIALIZE SAVED STATE ON LOAD
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
-      // Load saved top login photo & hero photo
       const savedLoginPhoto = localStorage.getItem('al_joyce_login_photo');
       if (savedLoginPhoto) applyLoginPhoto(savedLoginPhoto);
 
@@ -1052,11 +1108,9 @@
       if (savedHeroPhoto) {
         applyHeroPhoto(savedHeroPhoto);
       } else if (savedLoginPhoto) {
-        // Fallback to login photo if uploaded first
         applyHeroPhoto(savedLoginPhoto);
       }
 
-      // Load saved love note or default
       const savedNote = localStorage.getItem('al_joyce_love_note');
       if (savedNote) {
         loveNoteText.value = savedNote;
@@ -1064,31 +1118,61 @@
         loveNoteText.value = t('defaultNote');
       }
 
-      // Apply language, render gallery & counter
       applyLanguage();
       updateDaysCounter();
 
-      // Keep unlocked if already logged in during current tab session
       if (sessionStorage.getItem('al_joyce_authenticated') === 'true') {
         unlockWebsite();
       }
 
       // =====================================================================
-      // 9. IPHONE BOTTOM DASHBOARD TAB SWITCHER
+      // 9. IPHONE BOTTOM DASHBOARD TAB SWITCHER + IFRAME LOADER
       // =====================================================================
       const dockButtons = document.querySelectorAll('.dock-tab-btn');
       const dashboardTabs = document.querySelectorAll('.dashboard-tab');
+
+      function loadAndResizeIframe(tabElement) {
+        if (!tabElement) return;
+        const iframe = tabElement.querySelector('iframe[data-src]');
+        if (!iframe) return;
+
+        const targetSrc = iframe.getAttribute('data-src');
+        if (targetSrc && !iframe.getAttribute('src')) {
+          iframe.setAttribute('src', targetSrc);
+        }
+
+        const adjustHeight = () => {
+          try {
+            const doc = iframe.contentDocument || iframe.contentWindow?.document;
+            if (doc && doc.body) {
+              const contentHeight = Math.max(
+                doc.body.scrollHeight,
+                doc.documentElement.scrollHeight,
+                850
+              );
+              iframe.style.height = `${contentHeight + 32}px`;
+            }
+          } catch (err) {
+            // Fallback to min-h-* class if cross-origin access is restricted
+          }
+        };
+
+        iframe.addEventListener('load', adjustHeight, { once: true });
+        setTimeout(adjustHeight, 150);
+        setTimeout(adjustHeight, 600);
+      }
 
       dockButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
           const targetId = btn.getAttribute('data-target');
 
-          // Hide all tab containers, then show selected tab
           dashboardTabs.forEach((tab) => tab.classList.add('hidden'));
           const activeTab = document.getElementById(targetId);
-          if (activeTab) activeTab.classList.remove('hidden');
+          if (activeTab) {
+            activeTab.classList.remove('hidden');
+            loadAndResizeIframe(activeTab);
+          }
 
-          // Update active iPhone dock styling
           dockButtons.forEach((b) => {
             b.classList.remove('bg-roseGold/20', 'text-roseGoldLight', 'border-roseGold/45');
             b.classList.add('text-roseGold/70', 'border-transparent');
@@ -1103,4 +1187,3 @@
   </script>
 </body>
 </html>
-```
