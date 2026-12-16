@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AL &amp; JOYCE | Monthly &amp; Cut-Off Budget Tracker (15 Days)</title>
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    /* ==================== 1. MAROON & DEEP BLACK DESIGN TOKENS ==================== */
+    :root {
+      --bg-black: #070406;
+      --bg-velvet: #14050a;
+      --maroon-deep: #360615;
+      --maroon-rich: #6b0f2b;
+      --maroon-bright: #9e1941;
+      --champagne: #e8c3a5;
+      --rose-gold: #d49a79;
+      --text-main: #fdf6f8;
+      --text-muted: #c9adb5;
+      --border-subtle: rgba(232, 195, 165, 0.2);
+      --border-strong: rgba(232, 195, 165, 0.46);
+      --card-surface: linear-gradient(155deg, rgba(54, 6, 21, 0.72) 0%, rgba(16, 4, 9, 0.95) 100%);
+      --shadow-glow: 0 18px 46px -12px rgba(107, 15, 43, 0.7), 0 0 0 1px rgba(232, 195, 165, 0.14);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    /* ==================== 2. BASE & RESET ==================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(107, 15, 43, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(158, 25, 65, 0.25) 0%, transparent 48%),
+        linear-gradient(180deg, var(--bg-velvet) 0%, var(--bg-black) 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 4rem;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--champagne);
+      color: var(--bg-black);
+    }
+
+    /* ==================== 3. LAYOUT CONTAINER ==================== */
+    .app-container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 0;
+    }
+
+    @media (min-width: 640px) {
+      .app-container {
+        padding: 2.25rem 1.75rem 0;
+      }
+    }
+
+    /* ==================== 4. GLASSMORPHIC MAROON CARDS ==================== */
+    .velvet-card {
+      background: var(--card-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-glow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 1.4rem;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    @media (min-width: 640px) {
+      .velvet-card {
+        padding: 1.85rem;
+      }
+    }
+
+    .velvet-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* ==================== 5. HEADER & ACTION BAR ==================== */
+    .app-header {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    @media (min-width: 900px) {
+      .app-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      background: rgba(107, 15, 43, 0.45);
+      border: 1px solid var(--border-subtle);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      background: linear-gradient(135deg, #fff5ed 0%, var(--champagne) 48%, var(--rose-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    .saved-indicator {
+      display: inline-block;
+      margin-top: 0.35rem;
+      font-size: 0.75rem;
+      color: var(--rose-gold);
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.75rem 1.15rem;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+      min-height: 44px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--champagne) 0%, var(--rose-gold) 100%);
+      color: var(--bg-black);
+      box-shadow: 0 8px 22px -6px rgba(212, 154, 121, 0.55);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #f5dac3 0%, #e0ab8c 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px -6px rgba(232, 195, 165, 0.7);
+    }
+
+    .btn-secondary {
+      background: rgba(107, 15, 43, 0.5);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      background: var(--maroon-bright);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: rgba(7, 4, 6, 0.55);
+      color: var(--text-muted);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-main);
+      border-color: var(--border-strong);
+      background: rgba(54, 6, 21, 0.75);
+    }
+
+    .btn-sm {
+      padding: 0.5rem 0.85rem;
+      font-size: 0.72rem;
+      min-height: 36px;
+    }
+
+    /* ==================== 6. SECTION HEADINGS ==================== */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      background: rgba(107, 15, 43, 0.55);
+      border: 1px solid var(--border-subtle);
+      color: var(--champagne);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .cycle-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      background: rgba(7, 4, 6, 0.6);
+      border: 1px solid var(--border-subtle);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+    }
+
+    /* ==================== 7. SECTION 1: HATIAN GRID ==================== */
+    .hatian-section {
+      margin-bottom: 1.75rem;
+    }
+
+    .hatian-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .hatian-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hatian-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-tile {
+      background: rgba(7, 4, 6, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.2rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .stat-tile:hover {
+      border-color: var(--border-strong);
+      background: rgba(20, 5, 10, 0.78);
+    }
+
+    .stat-tile.highlight-tile {
+      background: linear-gradient(145deg, rgba(107, 15, 43, 0.65) 0%, rgba(20, 5, 10, 0.92) 100%);
+      border-color: var(--border-strong);
+    }
+
+    .tile-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 0.2rem;
+    }
+
+    .tile-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .currency-field {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .currency-symbol {
+      position: absolute;
+      left: 0.85rem;
+      color: var(--rose-gold);
+      font-weight: 700;
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .velvet-input {
+      width: 100%;
+      background: rgba(7, 4, 6, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 0.65rem 0.85rem 0.65rem 1.85rem;
+      transition: all 0.2s ease;
+      min-height: 44px;
+    }
+
+    .velvet-input:hover {
+      border-color: var(--border-strong);
+    }
+
+    .velvet-input:focus {
+      outline: none;
+      border-color: var(--maroon-bright);
+      box-shadow: 0 0 0 3px rgba(158, 25, 65, 0.35), 0 0 0 1px var(--border-strong);
+      background: rgba(20, 5, 10, 0.95);
+    }
+
+    /* Hide number spinners */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    .big-figure {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff5ed 0%, var(--champagne) 55%, var(--rose-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .monthly-figure {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #6ee7b7;
+      letter-spacing: -0.02em;
+    }
+
+    /* ==================== 8. TWO-COLUMN BUDGET & BILLS GRID ==================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 960px) {
+      .main-grid {
+        grid-template-columns: repeat(2, 1fr);
+        align-items: stretch;
+      }
+    }
+
+    .card-flex-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Editable Item Rows */
+    .items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(7, 4, 6, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.55rem 0.7rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .item-row:hover {
+      border-color: var(--border-strong);
+      background: rgba(20, 5, 10, 0.8);
+    }
+
+    .row-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(107, 15, 43, 0.45);
+      border: 1px solid var(--border-subtle);
+      color: var(--champagne);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    .row-label-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid transparent;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.35rem 0.25rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .row-label-input:focus {
+      outline: none;
+      border-bottom-color: var(--champagne);
+    }
+
+    .row-amount-wrap {
+      position: relative;
+      width: 122px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    @media (min-width: 420px) {
+      .row-amount-wrap {
+        width: 136px;
+      }
+    }
+
+    .row-amount-wrap .currency-symbol {
+      left: 0.65rem;
+      font-size: 0.82rem;
+    }
+
+    .row-amount-input {
+      width: 100%;
+      background: rgba(7, 4, 6, 0.82);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: right;
+      padding: 0.45rem 0.65rem 0.45rem 1.45rem;
+      transition: all 0.2s ease;
+      min-height: 38px;
+    }
+
+    .row-amount-input::placeholder {
+      color: rgba(201, 173, 181, 0.45);
+    }
+
+    .row-amount-input:hover {
+      border-color: var(--border-strong);
+    }
+
+    .row-amount-input:focus {
+      outline: none;
+      border-color: var(--maroon-bright);
+      box-shadow: 0 0 0 2px rgba(158, 25, 65, 0.35);
+    }
+
+    .bill-cutoff-tag {
+      display: none;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--rose-gold);
+      white-space: nowrap;
+      min-width: 78px;
+      text-align: right;
+    }
+
+    @media (min-width: 520px) {
+      .bill-cutoff-tag {
+        display: block;
+      }
+    }
+
+    .btn-delete {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .btn-delete:hover {
+      color: #fda4af;
+      background: rgba(158, 25, 65, 0.35);
+      border-color: rgba(253, 164, 175, 0.35);
+    }
+
+    /* ==================== 9. SUMMARY BOXES ==================== */
+    .summary-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .summary-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .summary-line strong {
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    .status-banner {
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.25s ease;
+    }
+
+    .status-banner.positive {
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.42) 0%, rgba(7, 4, 6, 0.85) 100%);
+      border-color: rgba(52, 211, 153, 0.4);
+    }
+
+    .status-banner.balanced {
+      background: linear-gradient(135deg, rgba(107, 15, 43, 0.5) 0%, rgba(7, 4, 6, 0.88) 100%);
+      border-color: var(--border-strong);
+    }
+
+    .status-banner.negative {
+      background: linear-gradient(135deg, rgba(136, 19, 55, 0.58) 0%, rgba(7, 4, 6, 0.9) 100%);
+      border-color: rgba(251, 113, 133, 0.55);
+    }
+
+    .banner-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .banner-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .banner-amount {
+      font-size: 1.35rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .text-emerald {
+      color: #6ee7b7;
+    }
+
+    .text-champagne {
+      color: var(--champagne);
+    }
+
+    .text-crimson {
+      color: #fda4af;
+    }
+
+    .bills-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 520px) {
+      .bills-mini-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .mini-box {
+      background: rgba(7, 4, 6, 0.58);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+    }
+
+    .mini-box-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .mini-box-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-top: 0.25rem;
+      color: var(--text-main);
+    }
+
+    .mini-box-note {
+      font-size: 0.72rem;
+      color: var(--rose-gold);
+      margin-top: 0.15rem;
+    }
+
+    /* ==================== 10. TOAST & MODAL ==================== */
+    .toast {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.25rem;
+      z-index: 100;
+      background: linear-gradient(145deg, var(--maroon-deep) 0%, var(--bg-black) 100%);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-glow);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      max-width: 340px;
+      transform: translateX(130%);
+      opacity: 0;
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .toast-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(232, 195, 165, 0.16);
+      border: 1px solid var(--border-strong);
+      color: var(--champagne);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .toast-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--champagne);
+    }
+
+    .toast-msg {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(7, 4, 6, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      max-width: 430px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+
+    .app-footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2.25rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Champagne Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <div class="toast-icon">
+      <i id="toastIcon" class="fa-solid fa-check"></i>
+    </div>
+    <div>
+      <div id="toastTitle" class="toast-title">Budget Saved</div>
+      <div id="toastMsg" class="toast-msg">Your latest numbers are stored safely.</div>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="velvet-card modal-card">
+      <div class="section-icon" style="margin: 0 auto 1rem; width: 48px; height: 48px; font-size: 1.15rem;">
+        <i class="fa-solid fa-rotate-left"></i>
+      </div>
+      <h3 id="resetModalTitle" class="section-title" style="margin-bottom: 0.5rem;">Reset to Default Values?</h3>
+      <p class="section-desc" style="font-size: 0.84rem; line-height: 1.55;">
+        Ito ay magbabalik sa default amounts nina AL (₱7,000) at JOYCE (₱7,000), Cut-Off Allocations (Savings ₱2,000, Work ₱3,000, Grocery ₱3,000, Bills ₱4,000, Bahay ₱2,000), at Monthly Bills (Upa ₱4,500, Basura ₱100, Tubig ₱250, Kuryente ₱0).
+      </p>
+      <div class="modal-actions">
+        <button id="cancelResetBtn" type="button" class="btn btn-ghost">Cancel</button>
+        <button id="confirmResetBtn" type="button" class="btn btn-primary">Yes, Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="app-container">
+    <!-- HEADER & ACTION BAR -->
+    <header class="velvet-card app-header">
+      <div>
+        <div class="brand-eyebrow">
+          <i class="fa-solid fa-gem"></i>
+          <span>Shared Household Ledger</span>
+        </div>
+        <h1 class="brand-title">AL &amp; JOYCE</h1>
+        <p class="brand-subtitle">MONTHLY &amp; CUT-OFF BUDGET TRACKER (15 DAYS)</p>
+        <span id="lastSavedLabel" class="saved-indicator">Ready • Live Auto-Compute</span>
+      </div>
+
+      <div class="action-bar">
+        <button id="saveBudgetBtn" type="button" class="btn btn-primary">
+          <i class="fa-solid fa-floppy-disk"></i>
+          <span>SAVE BUDGET</span>
+        </button>
+        <button id="downloadHtmlBtn" type="button" class="btn btn-secondary">
+          <i class="fa-solid fa-download"></i>
+          <span>DOWNLOAD HTML</span>
+        </button>
+        <button id="openResetBtn" type="button" class="btn btn-ghost">
+          <i class="fa-solid fa-rotate-left"></i>
+          <span>RESET DEFAULTS</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- SECTION 1: HATIAN PER CUT-OFF (15 DAYS) -->
+    <section class="velvet-card hatian-section" aria-labelledby="section1Title">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-icon">
+            <i class="fa-solid fa-hand-holding-dollar"></i>
+          </div>
+          <div>
+            <h2 id="section1Title" class="section-title">1. Hatian Per Cut-Off (15 Days)</h2>
+            <p class="section-desc">Editable share nina AL at JOYCE tuwing sahod (15-day cycle)</p>
+          </div>
+        </div>
+        <span class="cycle-pill">15-Day Cut-Off</span>
+      </div>
+
+      <div class="hatian-grid">
+        <!-- AL Share -->
+        <div class="stat-tile">
+          <label for="alShareInput" class="tile-label">AL</label>
+          <span class="tile-sub">Share per cut-off (15 days)</span>
+          <div class="currency-field">
+            <span class="currency-symbol">₱</span>
+            <input id="alShareInput" type="number" min="0" step="100" value="7000" class="velvet-input" />
+          </div>
+        </div>
+
+        <!-- JOYCE Share -->
+        <div class="stat-tile">
+          <label for="joyceShareInput" class="tile-label">JOYCE</label>
+          <span class="tile-sub">Share per cut-off (15 days)</span>
+          <div class="currency-field">
+            <span class="currency-symbol">₱</span>
+            <input id="joyceShareInput" type="number" min="0" step="100" value="7000" class="velvet-input" />
+          </div>
+        </div>
+
+        <!-- Total Money Per Cut-Off -->
+        <div class="stat-tile highlight-tile">
+          <span class="tile-label">Total Money Per Cut-Off</span>
+          <span class="tile-sub">AL + JOYCE (15 Days)</span>
+          <div id="totalCutOffDisplay" class="big-figure">₱14,000.00</div>
+        </div>
+
+        <!-- Monthly Equivalent -->
+        <div class="stat-tile">
+          <span class="tile-label">Monthly Equivalent</span>
+          <span class="tile-sub">2 Cut-Offs (30 Days)</span>
+          <div id="totalMonthlyDisplay" class="monthly-figure">₱28,000.00</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTIONS 2 & 3: CUT-OFF ALLOCATION & MONTHLY BILLS -->
+    <div class="main-grid">
+      <!-- SECTION 2: CUT-OFF ALLOCATION (15 DAYS) -->
+      <section class="velvet-card card-flex-col" aria-labelledby="section2Title">
+        <div>
+          <div class="section-header">
+            <div class="section-title-group">
+              <div class="section-icon">
+                <i class="fa-solid fa-layer-group"></i>
+              </div>
+              <div>
+                <h2 id="section2Title" class="section-title">2. Cut-Off Allocation (15 Days)</h2>
+                <p class="section-desc">Editable budget categories bawat cut-off</p>
+              </div>
+            </div>
+            <button id="addCutOffRowBtn" type="button" class="btn btn-secondary btn-sm">
+              <i class="fa-solid fa-plus"></i>
+              <span>Add Item</span>
+            </button>
+          </div>
+
+          <div id="cutOffList" class="items-list">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+        <div class="summary-footer">
+          <div class="summary-line">
+            <span>Total Allocated (15 Days):</span>
+            <strong id="totalAllocatedDisplay">₱14,000.00</strong>
+          </div>
+          <div class="summary-line">
+            <span>Monthly Equivalent (× 2):</span>
+            <span id="monthlyAllocatedDisplay" style="color: var(--champagne); font-weight: 600;">₱28,000.00</span>
+          </div>
+
+          <div id="cutOffBalanceBanner" class="status-banner balanced">
+            <div>
+              <div class="banner-title">Remaining Balance (Per Cut-Off)</div>
+              <div id="cutOffBalanceNote" class="banner-sub">100% of cut-off funds allocated</div>
+            </div>
+            <div id="remainingBalanceDisplay" class="banner-amount text-champagne">₱0.00</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: MONTHLY BILLS BREAKDOWN -->
+      <section class="velvet-card card-flex-col" aria-labelledby="section3Title">
+        <div>
+          <div class="section-header">
+            <div class="section-title-group">
+              <div class="section-icon">
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+              </div>
+              <div>
+                <h2 id="section3Title" class="section-title">3. Monthly Bills Breakdown</h2>
+                <p class="section-desc">Monthly rate &amp; automatic share per cut-off (÷ 2)</p>
+              </div>
+            </div>
+            <button id="addBillRowBtn" type="button" class="btn btn-secondary btn-sm">
+              <i class="fa-solid fa-plus"></i>
+              <span>Add Bill</span>
+            </button>
+          </div>
+
+          <div id="billsList" class="items-list">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+        <div class="summary-footer">
+          <div class="summary-line">
+            <span>Total Monthly Bills:</span>
+            <strong id="totalMonthlyBillsDisplay" class="text-champagne" style="font-size: 1.2rem;">₱4,850.00</strong>
+          </div>
+
+          <div class="bills-mini-grid">
+            <div class="mini-box">
+              <div class="mini-box-label">Share Per Cut-Off (÷ 2)</div>
+              <div id="billsSharePerCutOffDisplay" class="mini-box-value">₱2,425.00</div>
+              <div class="mini-box-note">Set aside every 15 days</div>
+            </div>
+
+            <div class="mini-box">
+              <div id="billsAllocationLabel" class="mini-box-label">Remaining Bills Buffer (vs ₱4,000)</div>
+              <div id="billsBufferDisplay" class="mini-box-value text-emerald">+₱1,575.00</div>
+              <div id="billsBufferNote" class="mini-box-note">Available buffer for Kuryente</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="app-footer">
+      AL &amp; JOYCE • Maroon &amp; Champagne Financial Tracker • Click any label or amount to edit live
+    </footer>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'al_joyce_velvet_budget_v1';
+
+    /* DEFAULT_STATE_START */
+    const DEFAULT_STATE = {
+      alShare: 7000,
+      joyceShare: 7000,
+      cutOffAllocations: [
+        { id: 'alloc_savings', label: 'SAVINGS', amount: 2000, icon: 'fa-piggy-bank', isBillsBudget: false },
+        { id: 'alloc_work', label: 'WORK ALLOWANCE', amount: 3000, icon: 'fa-briefcase', isBillsBudget: false },
+        { id: 'alloc_grocery', label: 'GROCERY', amount: 3000, icon: 'fa-cart-shopping', isBillsBudget: false },
+        { id: 'alloc_bills', label: 'BILLS (ELECTRICITY + WATER + RENT)', amount: 4000, icon: 'fa-bolt', isBillsBudget: true },
+        { id: 'alloc_bahay', label: 'BAHAY', amount: 2000, icon: 'fa-house', isBillsBudget: false }
+      ],
+      monthlyBills: [
+        { id: 'bill_upa', label: 'UPA (Rent)', amount: 4500, icon: 'fa-house-chimney' },
+        { id: 'bill_basura', label: 'BASURA', amount: 100, icon: 'fa-trash-can' },
+        { id: 'bill_tubig', label: 'TUBIG', amount: 250, icon: 'fa-droplet' },
+        { id: 'bill_kuryente', label: 'KURYENTE (Electricity)', amount: 0, icon: 'fa-plug-circle-bolt' }
+      ],
+      lastSaved: null
+    };
+    /* DEFAULT_STATE_END */
+
+    let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    function formatCurrency(val) {
+      const num = Number(val) || 0;
+      return '₱' + num.toLocaleString('en-PH', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function escapeAttr(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    let toastTimer = null;
+    function showToast(title, message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMsg').textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3200);
+    }
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+            ...parsed
+          };
+          if (state.lastSaved) {
+            document.getElementById('lastSavedLabel').textContent = `Last saved: ${state.lastSaved}`;
+          }
+        }
+      } catch (e) {
+        console.error('Failed to load saved state:', e);
+      }
+    }
+
+    function saveStateToStorage() {
+      try {
+        const stamp = new Date().toLocaleString('en-PH', {
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+        state.lastSaved = stamp;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        document.getElementById('lastSavedLabel').textContent = `Saved: ${stamp}`;
+        showToast('Budget Saved', 'Your updated numbers are saved in this browser.');
+      } catch (e) {
+        console.error('Save failed:', e);
+        showToast('Save Notice', 'Unable to access browser storage.');
+      }
+    }
+
+    function exportStandaloneHtml() {
+      try {
+        const stamp = new Date().toLocaleString('en-PH', {
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+        const snapshot = { ...state, lastSaved: stamp };
+
+        // Clone DOM cleanly without dynamic list items so exported HTML renders cleanly on load
+        const clonedDoc = document.documentElement.cloneNode(true);
+        const clonedCutOffList = clonedDoc.querySelector('#cutOffList');
+        const clonedBillsList = clonedDoc.querySelector('#billsList');
+        const clonedToast = clonedDoc.querySelector('#toast');
+        const clonedModal = clonedDoc.querySelector('#resetModal');
+
+        if (clonedCutOffList) clonedCutOffList.innerHTML = '';
+        if (clonedBillsList) clonedBillsList.innerHTML = '';
+        if (clonedToast) clonedToast.classList.remove('show');
+        if (clonedModal) clonedModal.classList.remove('open');
+
+        let htmlString = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
+        const replacementBlock = `/* DEFAULT_STATE_START */\n    const DEFAULT_STATE = ${JSON.stringify(snapshot, null, 6)};\n    /* DEFAULT_STATE_END */`;
+
+        htmlString = htmlString.replace(
+          /\/\* DEFAULT_STATE_START \*\/[\s\S]*?\/\* DEFAULT_STATE_END \*\//,
+          replacementBlock
+        );
+
+        const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateTag = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `AL-JOYCE-Budget-${dateTag}.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast('HTML Exported', 'Standalone file downloaded with your current saved numbers.');
+      } catch (e) {
+        console.error('Export failed:', e);
+        showToast('Export Failed', 'Could not generate HTML file.');
+      }
+    }
+
+    function renderCutOffList() {
+      const container = document.getElementById('cutOffList');
+      container.innerHTML = '';
+
+      state.cutOffAllocations.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'item-row';
+        row.innerHTML = `
+          <div class="row-icon">
+            <i class="fa-solid ${escapeAttr(item.icon || 'fa-coins')}"></i>
+          </div>
+          <input
+            type="text"
+            class="row-label-input"
+            value="${escapeAttr(item.label)}"
+            data-role="alloc-label"
+            data-index="${index}"
+            aria-label="Allocation category name"
+            placeholder="Category name..."
+          />
+          <div class="row-amount-wrap">
+            <span class="currency-symbol">₱</span>
+            <input
+              type="number"
+              min="0"
+              step="50"
+              class="row-amount-input"
+              value="${item.amount}"
+              data-role="alloc-amount"
+              data-index="${index}"
+              aria-label="Allocation amount"
+            />
+          </div>
+          <button
+            type="button"
+            class="btn-delete"
+            data-action="remove-alloc"
+            data-index="${index}"
+            title="Delete item"
+            aria-label="Delete item"
+          >
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function renderBillsList() {
+      const container = document.getElementById('billsList');
+      container.innerHTML = '';
+
+      state.monthlyBills.forEach((bill, index) => {
+        const perCutOff = (Number(bill.amount) || 0) / 2;
+        const isZeroElectricity = bill.id === 'bill_kuryente' && Number(bill.amount) === 0;
+        const row = document.createElement('div');
+        row.className = 'item-row';
+        row.innerHTML = `
+          <div class="row-icon">
+            <i class="fa-solid ${escapeAttr(bill.icon || 'fa-file-invoice')}"></i>
+          </div>
+          <input
+            type="text"
+            class="row-label-input"
+            value="${escapeAttr(bill.label)}"
+            data-role="bill-label"
+            data-index="${index}"
+            aria-label="Bill name"
+            placeholder="Bill name..."
+          />
+          <div class="row-amount-wrap">
+            <span class="currency-symbol">₱</span>
+            <input
+              type="number"
+              min="0"
+              step="50"
+              class="row-amount-input"
+              value="${isZeroElectricity ? '' : bill.amount}"
+              placeholder="0"
+              data-role="bill-amount"
+              data-index="${index}"
+              aria-label="Monthly bill amount"
+            />
+          </div>
+          <span id="bill-share-${index}" class="bill-cutoff-tag">${formatCurrency(perCutOff)}/co</span>
+          <button
+            type="button"
+            class="btn-delete"
+            data-action="remove-bill"
+            data-index="${index}"
+            title="Delete bill"
+            aria-label="Delete bill"
+          >
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function updateCalculations() {
+      // Section 1: Hatian Per Cut-Off
+      const al = Number(state.alShare) || 0;
+      const joyce = Number(state.joyceShare) || 0;
+      const totalCutOff = al + joyce;
+      const totalMonthly = totalCutOff * 2;
+
+      document.getElementById('totalCutOffDisplay').textContent = formatCurrency(totalCutOff);
+      document.getElementById('totalMonthlyDisplay').textContent = formatCurrency(totalMonthly);
+
+      // Section 2: Cut-Off Allocation
+      let totalAllocated = 0;
+      let billsAllocation = 0;
+
+      state.cutOffAllocations.forEach((item) => {
+        const amt = Number(item.amount) || 0;
+        totalAllocated += amt;
+        if (item.isBillsBudget || item.label.toLowerCase().includes('bill')) {
+          billsAllocation += amt;
+        }
+      });
+
+      const remaining = totalCutOff - totalAllocated;
+      document.getElementById('totalAllocatedDisplay').textContent = formatCurrency(totalAllocated);
+      document.getElementById('monthlyAllocatedDisplay').textContent = formatCurrency(totalAllocated * 2);
+
+      const banner = document.getElementById('cutOffBalanceBanner');
+      const remEl = document.getElementById('remainingBalanceDisplay');
+      const noteEl = document.getElementById('cutOffBalanceNote');
+
+      remEl.textContent = formatCurrency(remaining);
+
+      if (remaining > 0) {
+        banner.className = 'status-banner positive';
+        remEl.className = 'banner-amount text-emerald';
+        noteEl.textContent = 'Surplus funds available per cut-off';
+      } else if (remaining === 0) {
+        banner.className = 'status-banner balanced';
+        remEl.className = 'banner-amount text-champagne';
+        noteEl.textContent = '100% of cut-off funds allocated';
+      } else {
+        banner.className = 'status-banner negative';
+        remEl.className = 'banner-amount text-crimson';
+        noteEl.textContent = 'Over budget — reduce cut-off expenses';
+      }
+
+      // Section 3: Monthly Bills Breakdown
+      let totalMonthlyBills = 0;
+      state.monthlyBills.forEach((bill, idx) => {
+        const amt = Number(bill.amount) || 0;
+        totalMonthlyBills += amt;
+        const shareTag = document.getElementById(`bill-share-${idx}`);
+        if (shareTag) {
+          shareTag.textContent = `${formatCurrency(amt / 2)}/co`;
+        }
+      });
+
+      const sharePerCutOff = totalMonthlyBills / 2;
+      const buffer = billsAllocation - sharePerCutOff;
+
+      document.getElementById('totalMonthlyBillsDisplay').textContent = formatCurrency(totalMonthlyBills);
+      document.getElementById('billsSharePerCutOffDisplay').textContent = formatCurrency(sharePerCutOff);
+      document.getElementById('billsAllocationLabel').textContent = `Remaining Bills Buffer (vs ${formatCurrency(billsAllocation)})`;
+
+      const bufferEl = document.getElementById('billsBufferDisplay');
+      const bufferNoteEl = document.getElementById('billsBufferNote');
+
+      if (buffer >= 0) {
+        bufferEl.className = 'mini-box-value text-emerald';
+        bufferEl.textContent = `+${formatCurrency(buffer)}`;
+        bufferNoteEl.textContent = 'Available buffer for Kuryente';
+        bufferNoteEl.style.color = 'var(--rose-gold)';
+      } else {
+        bufferEl.className = 'mini-box-value text-crimson';
+        bufferEl.textContent = `-${formatCurrency(Math.abs(buffer))}`;
+        bufferNoteEl.textContent = 'Exceeds cut-off Bills allocation';
+        bufferNoteEl.style.color = '#fda4af';
+      }
+    }
+
+    function bindEvents() {
+      const alInput = document.getElementById('alShareInput');
+      const joyceInput = document.getElementById('joyceShareInput');
+
+      alInput.addEventListener('input', (e) => {
+        state.alShare = parseFloat(e.target.value) || 0;
+        updateCalculations();
+      });
+
+      joyceInput.addEventListener('input', (e) => {
+        state.joyceShare = parseFloat(e.target.value) || 0;
+        updateCalculations();
+      });
+
+      // Cut-Off List Delegation
+      const cutOffList = document.getElementById('cutOffList');
+      cutOffList.addEventListener('input', (e) => {
+        const idx = e.target.getAttribute('data-index');
+        const role = e.target.getAttribute('data-role');
+        if (idx === null) return;
+
+        if (role === 'alloc-label') {
+          state.cutOffAllocations[idx].label = e.target.value;
+          updateCalculations();
+        } else if (role === 'alloc-amount') {
+          state.cutOffAllocations[idx].amount = parseFloat(e.target.value) || 0;
+          updateCalculations();
+        }
+      });
+
+      cutOffList.addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-action="remove-alloc"]');
+        if (delBtn) {
+          const idx = Number(delBtn.getAttribute('data-index'));
+          state.cutOffAllocations.splice(idx, 1);
+          renderCutOffList();
+          updateCalculations();
+        }
+      });
+
+      // Monthly Bills List Delegation
+      const billsList = document.getElementById('billsList');
+      billsList.addEventListener('input', (e) => {
+        const idx = e.target.getAttribute('data-index');
+        const role = e.target.getAttribute('data-role');
+        if (idx === null) return;
+
+        if (role === 'bill-label') {
+          state.monthlyBills[idx].label = e.target.value;
+        } else if (role === 'bill-amount') {
+          state.monthlyBills[idx].amount = parseFloat(e.target.value) || 0;
+          updateCalculations();
+        }
+      });
+
+      billsList.addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-action="remove-bill"]');
+        if (delBtn) {
+          const idx = Number(delBtn.getAttribute('data-index'));
+          state.monthlyBills.splice(idx, 1);
+          renderBillsList();
+          updateCalculations();
+        }
+      });
+
+      // Add Row Buttons
+      document.getElementById('addCutOffRowBtn').addEventListener('click', () => {
+        state.cutOffAllocations.push({
+          id: 'alloc_' + Date.now(),
+          label: 'NEW EXPENSE',
+          amount: 0,
+          icon: 'fa-coins',
+          isBillsBudget: false
+        });
+        renderCutOffList();
+        updateCalculations();
+      });
+
+      document.getElementById('addBillRowBtn').addEventListener('click', () => {
+        state.monthlyBills.push({
+          id: 'bill_' + Date.now(),
+          label: 'NEW BILL',
+          amount: 0,
+          icon: 'fa-file-invoice'
+        });
+        renderBillsList();
+        updateCalculations();
+      });
+
+      // Toolbar Actions
+      document.getElementById('saveBudgetBtn').addEventListener('click', saveStateToStorage);
+      document.getElementById('downloadHtmlBtn').addEventListener('click', exportStandaloneHtml);
+
+      // Reset Modal Controls
+      const resetModal = document.getElementById('resetModal');
+      document.getElementById('openResetBtn').addEventListener('click', () => {
+        resetModal.classList.add('open');
+      });
+
+      document.getElementById('cancelResetBtn').addEventListener('click', () => {
+        resetModal.classList.remove('open');
+      });
+
+      resetModal.addEventListener('click', (e) => {
+        if (e.target === resetModal) {
+          resetModal.classList.remove('open');
+        }
+      });
+
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        localStorage.removeItem(STORAGE_KEY);
+        document.getElementById('alShareInput').value = state.alShare;
+        document.getElementById('joyceShareInput').value = state.joyceShare;
+        document.getElementById('lastSavedLabel').textContent = 'Reset to defaults';
+        renderCutOffList();
+        renderBillsList();
+        updateCalculations();
+        resetModal.classList.remove('open');
+        showToast('Defaults Restored', 'All amounts have been reset to your original setup.');
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSavedState();
+      document.getElementById('alShareInput').value = state.alShare;
+      document.getElementById('joyceShareInput').value = state.joyceShare;
+      renderCutOffList();
+      renderBillsList();
+      updateCalculations();
+      bindEvents();
+    });
+  </script>
+</body>
+</html>

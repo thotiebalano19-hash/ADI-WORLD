@@ -1,0 +1,3916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AL-GERON &amp; JOYCE — 1st Anniversary (December 7)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==================== 1. MAROON & DEEP BLACK DESIGN TOKENS ==================== */
+    :root {
+      --bg-black: #070406;
+      --bg-velvet: #14050a;
+      --maroon-deep: #360615;
+      --maroon-rich: #6b0f2b;
+      --maroon-bright: #9e1941;
+      --champagne: #e8c3a5;
+      --rose-gold: #d49a79;
+      --text-main: #fdf6f8;
+      --text-muted: #c9adb5;
+      --border-subtle: rgba(232, 195, 165, 0.2);
+      --border-strong: rgba(232, 195, 165, 0.46);
+      --card-surface: linear-gradient(155deg, rgba(54, 6, 21, 0.72) 0%, rgba(16, 4, 9, 0.95) 100%);
+      --shadow-glow: 0 18px 46px -12px rgba(107, 15, 43, 0.7), 0 0 0 1px rgba(232, 195, 165, 0.14);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-black);
+      background-image:
+        radial-gradient(circle at 14% 8%, rgba(158, 25, 65, 0.36) 0%, transparent 44%),
+        radial-gradient(circle at 86% 18%, rgba(107, 15, 43, 0.34) 0%, transparent 48%),
+        radial-gradient(circle at 50% 92%, rgba(54, 6, 21, 0.56) 0%, transparent 56%),
+        linear-gradient(180deg, #070406 0%, #120409 50%, #060305 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.04;
+      background-image: radial-gradient(rgba(232, 195, 165, 0.8) 0.65px, transparent 0.65px);
+      background-size: 18px 18px;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+      margin: 0;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==================== 2. AMBIENT CANVAS & TOAST ==================== */
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 95;
+      max-width: min(400px, calc(100vw - 40px));
+      padding: 13px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      background: rgba(28, 5, 13, 0.97);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      box-shadow: var(--shadow-glow);
+      backdrop-filter: blur(12px);
+      animation: slideUpToast 0.25s ease;
+    }
+
+    @keyframes slideUpToast {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== 3. STICKY HEADER & 5-TAB NAVIGATION ==================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 4, 6, 0.93);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(135deg, var(--maroon-bright), var(--maroon-deep));
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--champagne);
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 16px;
+      background: rgba(20, 5, 10, 0.92);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .mobile-nav-strip {
+      display: none;
+      gap: 4px;
+      padding: 6px 10px;
+      border-top: 1px solid rgba(232, 195, 165, 0.12);
+      background: rgba(7, 4, 6, 0.96);
+      overflow-x: auto;
+    }
+
+    .app-view-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 8px 13px;
+      border-radius: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .app-view-btn:hover {
+      color: var(--text-main);
+      background: rgba(107, 15, 43, 0.35);
+    }
+
+    .app-view-btn.active {
+      background: linear-gradient(135deg, var(--maroon-bright) 0%, var(--maroon-rich) 100%);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+      box-shadow: 0 6px 18px -6px rgba(158, 25, 65, 0.85);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 880px) {
+      .nav-tabs {
+        display: none;
+      }
+      .mobile-nav-strip {
+        display: flex;
+      }
+      .mobile-nav-strip .app-view-btn {
+        flex: 1;
+        text-align: center;
+        padding: 8px 8px;
+        font-size: 0.72rem;
+      }
+    }
+
+    /* ==================== 4. LAYOUT, CARDS, BUTTONS & INPUTS ==================== */
+    .main-container {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 32px 18px 84px;
+    }
+
+    .view-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .keepsake-card {
+      background: var(--card-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: 0 20px 48px -18px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(253, 246, 248, 0.07);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.25s ease;
+    }
+
+    .keepsake-card:hover {
+      border-color: rgba(232, 195, 165, 0.36);
+    }
+
+    @media (max-width: 640px) {
+      .keepsake-card {
+        padding: 20px;
+        border-radius: 20px;
+      }
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(232, 195, 165, 0.14);
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.23em;
+      color: var(--rose-gold);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(135deg, var(--maroon-bright) 0%, var(--maroon-rich) 100%);
+      color: var(--text-main);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      box-shadow: 0 10px 26px -8px rgba(158, 25, 65, 0.75);
+      transition: filter 0.2s ease, transform 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(14, 5, 9, 0.88);
+      color: var(--champagne);
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+      background: rgba(54, 6, 21, 0.65);
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(232, 195, 165, 0.16);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--rose-gold);
+      margin-bottom: 6px;
+    }
+
+    .field-input, .field-textarea, .field-select {
+      width: 100%;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: rgba(8, 4, 6, 0.92);
+      color: var(--text-main);
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .field-input:focus, .field-textarea:focus, .field-select:focus {
+      outline: none;
+      border-color: var(--champagne);
+    }
+
+    .field-textarea {
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==================== 5. HERO, LIVE COUNTER & SUMMARY STATS ==================== */
+    .hero-card {
+      text-align: center;
+      padding: 40px 28px;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(54, 6, 21, 0.68);
+      color: var(--champagne);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      margin-bottom: 18px;
+    }
+
+    .hero-names {
+      font-size: clamp(2.6rem, 6.5vw, 4.7rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.08;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .hero-names .amp {
+      color: var(--rose-gold);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .hero-tagline {
+      max-width: 680px;
+      margin: 0 auto 26px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .counter-grid {
+      max-width: 820px;
+      margin: 12px auto 26px;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .counter-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .counter-tile {
+      background: linear-gradient(180deg, rgba(54, 6, 21, 0.74) 0%, rgba(10, 4, 7, 0.94) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px 8px;
+      text-align: center;
+    }
+
+    .counter-num {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1;
+    }
+
+    .counter-unit {
+      margin-top: 6px;
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--champagne);
+    }
+
+    .stat-pill-card {
+      background: rgba(10, 4, 7, 0.88);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .stat-pill-card:hover {
+      border-color: var(--champagne);
+      transform: translateY(-2px);
+    }
+
+    .stat-pill-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--champagne);
+      line-height: 1.1;
+    }
+
+    .stat-pill-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .personalize-drawer {
+      max-width: 720px;
+      margin: 22px auto 0;
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: rgba(8, 4, 6, 0.92);
+      text-align: left;
+    }
+
+    /* ==================== 6. COUPLE PHOTO SHOWCASE & JOURNEY ==================== */
+    .overview-photo-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    @media (max-width: 840px) {
+      .overview-photo-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .photo-stage {
+      min-height: 260px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: rgba(7, 4, 6, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .photo-stage img {
+      max-height: 360px;
+      max-width: 100%;
+      width: auto;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .whole-photo-stage {
+      min-height: 320px;
+      max-height: 76vh;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong);
+      background: rgba(7, 4, 6, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      margin-bottom: 18px;
+    }
+
+    .whole-photo-stage img {
+      max-height: 70vh;
+      max-width: 100%;
+      width: auto;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .empty-frame-msg {
+      text-align: center;
+      padding: 28px 16px;
+      max-width: 400px;
+    }
+
+    .emblem-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: rgba(54, 6, 21, 0.65);
+      color: var(--champagne);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      font-size: 1.15rem;
+    }
+
+    .journey-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .journey-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 600px) {
+      .journey-card {
+        grid-template-columns: 1fr;
+      }
+      .journey-badge-num {
+        display: none !important;
+      }
+    }
+
+    .journey-badge-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(135deg, var(--maroon-rich), var(--maroon-deep));
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 18px;
+      box-shadow: var(--shadow-glow);
+    }
+
+    /* ==================== 7. COUPLE PROFILES & MULTI-SONG PLAYLIST ==================== */
+    .avatar-ring {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: var(--maroon-deep);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .song-console {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: rgba(8, 4, 6, 0.88);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .song-slot-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: linear-gradient(160deg, rgba(38, 6, 16, 0.72) 0%, rgba(9, 4, 6, 0.94) 100%);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .song-slot-card.is-playing {
+      border-color: var(--champagne);
+      box-shadow: 0 12px 32px -12px rgba(158, 25, 65, 0.85);
+    }
+
+    .song-slot-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(232, 195, 165, 0.12);
+    }
+
+    .track-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(107, 15, 43, 0.55);
+      color: var(--champagne);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.76rem;
+      color: var(--champagne);
+    }
+
+    input[type="range"] {
+      accent-color: var(--champagne);
+      cursor: pointer;
+    }
+
+    /* ==================== 8. MEMORIES VAULT (PHOTOS & VIDEOS) ==================== */
+    .upload-dropzone {
+      border: 2px dashed rgba(232, 195, 165, 0.34);
+      border-radius: var(--radius-lg);
+      background: rgba(14, 5, 9, 0.72);
+      padding: 24px 18px;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .upload-dropzone.drag-over {
+      border-color: var(--champagne);
+      background: rgba(107, 15, 43, 0.36);
+    }
+
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mem-filter-btn {
+      border: 1px solid var(--border-subtle);
+      background: rgba(10, 4, 7, 0.88);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .mem-filter-btn.active {
+      background: linear-gradient(135deg, var(--maroon-bright), var(--maroon-rich));
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .memories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 920px) {
+      .memories-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .memories-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .memory-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: rgba(12, 4, 8, 0.92);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .memory-media-box {
+      position: relative;
+      height: 220px;
+      background: #050204;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .memory-media-box img,
+    .memory-media-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .media-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(7, 4, 6, 0.86);
+      border: 1px solid var(--border-strong);
+      color: var(--champagne);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .memory-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .memory-footer {
+      padding: 11px 16px;
+      border-top: 1px solid rgba(232, 195, 165, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+    }
+
+    /* ==================== 9. MODALS & FOOTER ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      background: rgba(5, 2, 4, 0.88);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 560px;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(160deg, #270611 0%, #0d0407 100%);
+      padding: 26px;
+      box-shadow: var(--shadow-glow);
+      margin: auto;
+    }
+
+    .modal-panel.wide {
+      max-width: 860px;
+    }
+
+    .app-footer {
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(7, 4, 6, 0.94);
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Floating Rose-Gold Hearts & Embers -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Status Message -->
+  <div id="toast-banner" role="status" aria-live="polite" class="toast-banner hidden"></div>
+
+  <!-- ==================== STICKY HEADER & 5-TAB NAVIGATION ==================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="#top" data-jump-overview class="brand-link">
+        <span class="brand-emblem">♥</span>
+        <div style="min-width:0;">
+          <div id="header-couple-title" class="brand-title">AL-GERON &amp; JOYCE</div>
+          <div id="header-date-subtitle" class="brand-sub">1st Anniversary • December 7</div>
+        </div>
+      </a>
+
+      <nav aria-label="App Sections" class="nav-tabs">
+        <button type="button" data-app-view="overview" class="app-view-btn active">Overview</button>
+        <button type="button" data-app-view="journey" class="app-view-btn">Our Journey</button>
+        <button type="button" data-app-view="couple-song" class="app-view-btn">Couple &amp; Song</button>
+        <button type="button" data-app-view="memories" class="app-view-btn">Memories Vault</button>
+        <button type="button" data-app-view="notes-backup" class="app-view-btn">Notes &amp; Backup</button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="celebrate-burst-btn" type="button" class="btn-primary" style="padding:8px 14px;font-size:0.7rem;">Sparkle Hearts ♥</button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-strip">
+      <button type="button" data-app-view="overview" class="app-view-btn active">Overview</button>
+      <button type="button" data-app-view="journey" class="app-view-btn">Journey</button>
+      <button type="button" data-app-view="couple-song" class="app-view-btn">Couple &amp; Song</button>
+      <button type="button" data-app-view="memories" class="app-view-btn">Memories</button>
+      <button type="button" data-app-view="notes-backup" class="app-view-btn">Notes</button>
+    </div>
+  </header>
+
+  <main id="top" class="main-container">
+
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section data-app-section="overview" class="app-view-section view-stack">
+      <!-- Hero & Live Real-Time Counter -->
+      <div class="keepsake-card hero-card">
+        <div class="hero-pill">
+          <span>365 Days of Love</span>
+          <span>•</span>
+          <span id="hero-anniversary-badge">Since December 7, 2025 • Celebrating Our 1st Anniversary on December 7, 2026</span>
+        </div>
+
+        <h1 id="hero-couple-names" class="hero-names">
+          AL-GERON <span class="amp">&amp;</span> JOYCE
+        </h1>
+
+        <p id="hero-tagline" class="hero-tagline">
+          Isang buong taon ng pagmamahalan, tawanan, at pagpili sa isa’t isa araw-araw—mula Disyembre 7, 2025 hanggang sa ating unang anibersaryo at habambuhay.
+        </p>
+
+        <div id="counter-mode-label" class="eyebrow" style="margin-bottom:8px;">
+          Time Together Since December 7, 2025
+        </div>
+
+        <div class="counter-grid">
+          <div class="counter-tile">
+            <div id="count-years" class="counter-num">1</div>
+            <div class="counter-unit">Years</div>
+          </div>
+          <div class="counter-tile">
+            <div id="count-months" class="counter-num">0</div>
+            <div class="counter-unit">Months</div>
+          </div>
+          <div class="counter-tile">
+            <div id="count-days" class="counter-num">0</div>
+            <div class="counter-unit">Days</div>
+          </div>
+          <div class="counter-tile">
+            <div id="count-hours" class="counter-num">00</div>
+            <div class="counter-unit">Hours</div>
+          </div>
+          <div class="counter-tile">
+            <div id="count-minutes" class="counter-num">00</div>
+            <div class="counter-unit">Minutes</div>
+          </div>
+          <div class="counter-tile">
+            <div id="count-seconds" class="counter-num">00</div>
+            <div class="counter-unit">Seconds</div>
+          </div>
+        </div>
+
+        <div class="btn-row" style="justify-content:center;margin-bottom:22px;">
+          <button type="button" data-app-view="memories" class="btn-primary">+ Upload Photos &amp; Videos</button>
+          <button type="button" data-app-view="couple-song" class="btn-secondary">Play Our Songs ♪</button>
+          <button type="button" data-app-view="journey" class="btn-secondary">Whole Photo &amp; Journey</button>
+          <button id="toggle-personalize-btn" type="button" class="btn-ghost">Edit Names &amp; Date</button>
+        </div>
+
+        <!-- Quick Summary Counters -->
+        <div class="grid-4" style="max-width:820px;margin:0 auto;">
+          <div class="stat-pill-card" data-app-view="memories">
+            <div id="stat-memories-count" class="stat-pill-num">3</div>
+            <div class="stat-pill-label">Saved Memories</div>
+          </div>
+          <div class="stat-pill-card" data-app-view="journey">
+            <div id="stat-chapters-count" class="stat-pill-num">4</div>
+            <div class="stat-pill-label">Journey Chapters</div>
+          </div>
+          <div class="stat-pill-card" data-app-view="notes-backup">
+            <div id="stat-notes-count" class="stat-pill-num">3</div>
+            <div class="stat-pill-label">Love Notes</div>
+          </div>
+          <div class="stat-pill-card" data-app-view="couple-song">
+            <div id="stat-songs-count" class="stat-pill-num">2</div>
+            <div class="stat-pill-label">Playlist Tracks</div>
+          </div>
+        </div>
+
+        <!-- Collapsible Personalization Drawer -->
+        <form id="personalize-form" class="personalize-drawer hidden">
+          <div class="grid-3" style="margin-bottom:14px;">
+            <div>
+              <label for="input-partner-one" class="field-label">Partner 1</label>
+              <input id="input-partner-one" type="text" maxlength="32" class="field-input" />
+            </div>
+            <div>
+              <label for="input-partner-two" class="field-label">Partner 2</label>
+              <input id="input-partner-two" type="text" maxlength="32" class="field-input" />
+            </div>
+            <div>
+              <label for="input-start-date" class="field-label">Anniversary Start Date</label>
+              <input id="input-start-date" type="date" class="field-input" />
+            </div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <label for="input-tagline" class="field-label">Hero Tagline</label>
+            <input id="input-tagline" type="text" maxlength="240" class="field-input" />
+          </div>
+          <div class="btn-row" style="justify-content:flex-end;">
+            <button id="cancel-personalize-btn" type="button" class="btn-ghost">Cancel</button>
+            <button type="submit" class="btn-primary">Save Details</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Featured Couple Photo Showcase Card -->
+      <div class="keepsake-card">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Featured Snapshot • ./media/couple-overview.jpg</span>
+            <h2 class="section-title">Our Couple Photo</h2>
+          </div>
+          <div class="btn-row">
+            <label for="overview-couple-photo-file" class="btn-primary">Upload Photo</label>
+            <input id="overview-couple-photo-file" type="file" accept="image/*" class="hidden" />
+            <button id="overview-couple-photo-paste-btn" type="button" class="btn-secondary">Paste Photo</button>
+            <button id="overview-couple-photo-clear-btn" type="button" class="btn-ghost">Clear</button>
+          </div>
+        </div>
+
+        <div class="overview-photo-layout">
+          <div id="overview-couple-photo-frame" class="photo-stage">
+            <img id="overview-couple-photo-img" alt="AL-GERON & JOYCE Couple Photo" class="hidden" />
+            <div id="overview-couple-photo-placeholder" class="empty-frame-msg">
+              <div class="emblem-circle">♥</div>
+              <h3 style="font-size:1.55rem;margin-bottom:6px;">Our Couple Photo</h3>
+              <p style="font-size:0.82rem;color:var(--text-muted);">
+                Click “Upload Photo” above, paste from clipboard, or place <strong>couple-overview.jpg</strong> in your <strong>./media/</strong> folder.
+              </p>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="padding:16px;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);background:rgba(8,4,6,0.82);">
+              <span class="eyebrow">Our Story</span>
+              <p id="overview-bio-preview" style="font-size:0.9rem;color:var(--text-main);"></p>
+            </div>
+            <div>
+              <label for="overview-couple-photo-url" class="field-label">Or Direct Photo URL / Path</label>
+              <input id="overview-couple-photo-url" type="text" placeholder="./media/couple-overview.jpg or https://..." class="field-input" />
+            </div>
+            <div class="btn-row">
+              <button id="overview-photo-fullscreen-btn" type="button" class="btn-secondary">View Full-Screen</button>
+              <button type="button" data-app-view="memories" class="btn-ghost">Open Memories Vault →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Memories Quick Preview -->
+      <div class="keepsake-card">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Vault Highlights</span>
+            <h2 class="section-title">Recent Saved Memories</h2>
+          </div>
+          <button type="button" data-app-view="memories" class="btn-primary">Open Full Vault →</button>
+        </div>
+        <div id="overview-recent-memories" class="memories-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: OUR JOURNEY ==================== -->
+    <section data-app-section="journey" class="app-view-section view-stack hidden">
+      <!-- Whole Photo of Us (Uncropped Showcase Frame) -->
+      <div class="keepsake-card">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Full Uncropped Portrait • ./media/couple-whole.jpg</span>
+            <h2 class="section-title">Whole Photo of Us</h2>
+          </div>
+          <div class="btn-row">
+            <label for="whole-photo-file-input" class="btn-primary">Upload Whole Photo</label>
+            <input id="whole-photo-file-input" type="file" accept="image/*" class="hidden" />
+            <button id="whole-photo-paste-btn" type="button" class="btn-secondary">Paste Photo</button>
+            <button id="whole-photo-fullscreen-btn" type="button" class="btn-secondary">Full-Screen</button>
+            <button id="whole-photo-clear-btn" type="button" class="btn-ghost">Clear</button>
+          </div>
+        </div>
+
+        <div id="whole-photo-frame" class="whole-photo-stage">
+          <img id="whole-photo-img" alt="AL-GERON & JOYCE Whole Photo" class="hidden" />
+          <div id="whole-photo-placeholder" class="empty-frame-msg">
+            <div class="emblem-circle">♥</div>
+            <h3 style="font-size:1.6rem;margin-bottom:6px;">Whole Photo of Us</h3>
+            <p style="font-size:0.82rem;color:var(--text-muted);">
+              Displays your full vertical or horizontal photo without cropping. Upload above or add <strong>./media/couple-whole.jpg</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label for="whole-photo-date-input" class="field-label">Photo Date</label>
+            <input id="whole-photo-date-input" type="date" class="field-input" />
+          </div>
+          <div>
+            <label for="whole-photo-caption-input" class="field-label">Photo Caption</label>
+            <input id="whole-photo-caption-input" type="text" maxlength="200" class="field-input" />
+          </div>
+          <div>
+            <label for="whole-photo-url-input" class="field-label">Direct Photo URL / Path</label>
+            <input id="whole-photo-url-input" type="text" placeholder="./media/couple-whole.jpg or https://..." class="field-input" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Our Journey as a Couple Chapter Timeline -->
+      <div>
+        <div class="section-header" style="border-bottom:none;padding-bottom:0;margin-bottom:16px;">
+          <div>
+            <span class="eyebrow">Disyembre 7, 2025 – Disyembre 7, 2026</span>
+            <h2 class="section-title">Our Journey as a Couple</h2>
+          </div>
+          <div class="btn-row">
+            <button id="reset-journey-chapters-btn" type="button" class="btn-ghost">Reset Chapters</button>
+            <button id="open-add-journey-btn" type="button" class="btn-primary">+ Add Journey Chapter</button>
+          </div>
+        </div>
+        <div id="journey-chapters-list" class="journey-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: COUPLE & SONG ==================== -->
+    <section data-app-section="couple-song" class="app-view-section view-stack hidden">
+      <!-- Couple Profile Cards -->
+      <div class="keepsake-card">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Dalawang Puso, Isang Kwento</span>
+            <h2 class="section-title">Couple Profiles &amp; Story</h2>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:20px;">
+          <!-- Partner 1: AL-GERON -->
+          <div style="padding:18px;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);background:rgba(8,4,6,0.86);display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="avatar-ring">
+                <img id="avatar-one-img" alt="AL-GERON Avatar" class="hidden" />
+                <span id="avatar-one-initial" class="font-display" style="font-size:2.1rem;font-weight:700;">A</span>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <span class="eyebrow">Partner One</span>
+                <h3 id="profile-p1-name" style="font-size:1.75rem;">AL-GERON</h3>
+                <p id="profile-p1-role-preview" style="font-size:0.78rem;color:var(--champagne);">Your Forever Partner &amp; Best Friend</p>
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap:10px;">
+              <div>
+                <label for="p1-nickname-input" class="field-label">Nickname / Callsign</label>
+                <input id="p1-nickname-input" type="text" maxlength="40" class="field-input" />
+              </div>
+              <div>
+                <label for="p1-role-input" class="field-label">Role / Title</label>
+                <input id="p1-role-input" type="text" maxlength="60" class="field-input" />
+              </div>
+            </div>
+
+            <div>
+              <label for="p1-bio-input" class="field-label">Short Bio / Note</label>
+              <textarea id="p1-bio-input" rows="2" maxlength="220" class="field-textarea"></textarea>
+            </div>
+
+            <div class="btn-row">
+              <label for="avatar-one-file" class="btn-primary" style="padding:8px 13px;font-size:0.7rem;">Upload Avatar</label>
+              <input id="avatar-one-file" type="file" accept="image/*" class="hidden" />
+              <button id="avatar-one-paste-btn" type="button" class="btn-secondary" style="padding:8px 12px;font-size:0.7rem;">Paste</button>
+              <button id="avatar-one-clear-btn" type="button" class="btn-ghost" style="padding:8px 11px;font-size:0.7rem;">Reset</button>
+            </div>
+            <input id="avatar-one-url" type="text" placeholder="Or paste avatar image URL..." class="field-input" />
+          </div>
+
+          <!-- Partner 2: JOYCE (Adi) -->
+          <div style="padding:18px;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);background:rgba(8,4,6,0.86);display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="avatar-ring">
+                <img id="avatar-two-img" alt="JOYCE Avatar" class="hidden" />
+                <span id="avatar-two-initial" class="font-display" style="font-size:2.1rem;font-weight:700;">J</span>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <span class="eyebrow">Partner Two</span>
+                <h3 id="profile-p2-name" style="font-size:1.75rem;">JOYCE</h3>
+                <p id="profile-p2-role-preview" style="font-size:0.78rem;color:var(--champagne);">Adi • My Heart, Home &amp; Happiness</p>
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap:10px;">
+              <div>
+                <label for="p2-nickname-input" class="field-label">Nickname / Callsign</label>
+                <input id="p2-nickname-input" type="text" maxlength="40" class="field-input" />
+              </div>
+              <div>
+                <label for="p2-role-input" class="field-label">Role / Title</label>
+                <input id="p2-role-input" type="text" maxlength="60" class="field-input" />
+              </div>
+            </div>
+
+            <div>
+              <label for="p2-bio-input" class="field-label">Short Bio / Note</label>
+              <textarea id="p2-bio-input" rows="2" maxlength="220" class="field-textarea"></textarea>
+            </div>
+
+            <div class="btn-row">
+              <label for="avatar-two-file" class="btn-primary" style="padding:8px 13px;font-size:0.7rem;">Upload Avatar</label>
+              <input id="avatar-two-file" type="file" accept="image/*" class="hidden" />
+              <button id="avatar-two-paste-btn" type="button" class="btn-secondary" style="padding:8px 12px;font-size:0.7rem;">Paste</button>
+              <button id="avatar-two-clear-btn" type="button" class="btn-ghost" style="padding:8px 11px;font-size:0.7rem;">Reset</button>
+            </div>
+            <input id="avatar-two-url" type="text" placeholder="Or paste avatar image URL..." class="field-input" />
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <label for="couple-bio-input" class="field-label" style="margin:0;">Our Couple Story / Bio (Auto-Saved)</label>
+            <span id="bio-save-indicator" style="font-size:0.74rem;color:var(--champagne);">Saved</span>
+          </div>
+          <textarea id="couple-bio-input" rows="3" maxlength="600" class="field-textarea"></textarea>
+        </div>
+      </div>
+
+      <!-- Our Anniversary Songs Multi-Track Player -->
+      <div class="keepsake-card">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Soundtrack of Our First Year • Song 1, Song 2 &amp; Playlist</span>
+            <h2 class="section-title">Our Anniversary Songs</h2>
+          </div>
+          <div class="btn-row">
+            <button id="add-extra-song-btn" type="button" class="btn-primary">+ Add Another Song</button>
+            <button id="playlist-auto-advance-btn" type="button" class="btn-secondary">Auto-Next Track: On</button>
+            <button id="toggle-chime-btn" type="button" class="btn-secondary">Gentle Chime ♪</button>
+          </div>
+        </div>
+
+        <!-- Master Transport Console -->
+        <div class="song-console" style="margin-bottom:20px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+            <div>
+              <span id="now-playing-badge" class="eyebrow">Selected Track • Song 1</span>
+              <h3 id="song-display-title" style="font-size:1.75rem;">Disyembre Siete (Para Kay Joyce)</h3>
+              <p id="song-source-label" style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">
+                Pre-linked to ./media/song-1.mp3 — or upload from your device Music Library below.
+              </p>
+            </div>
+            <div class="btn-row">
+              <button id="song-prev-track-btn" type="button" class="btn-secondary">⏮ Prev</button>
+              <button id="song-play-pause-btn" type="button" class="btn-primary">▶ Play</button>
+              <button id="song-next-track-btn" type="button" class="btn-secondary">Next ⏭</button>
+              <button id="song-loop-btn" type="button" class="btn-secondary">Loop: Off</button>
+            </div>
+          </div>
+
+          <div class="scrubber-row">
+            <span id="song-current-time" style="min-width:36px;text-align:right;">0:00</span>
+            <input id="song-seek-slider" type="range" min="0" max="100" value="0" style="flex:1;" />
+            <span id="song-duration-time" style="min-width:36px;">0:00</span>
+            <span style="font-size:0.7rem;color:var(--rose-gold);margin-left:6px;">Vol</span>
+            <input id="song-volume-slider" type="range" min="0" max="1" step="0.05" value="0.85" style="width:90px;" />
+          </div>
+        </div>
+
+        <div id="songs-playlist-container" style="display:flex;flex-direction:column;gap:16px;"></div>
+
+        <audio id="anniversary-audio-player" preload="metadata" class="hidden"></audio>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MEMORIES VAULT ==================== -->
+    <section data-app-section="memories" class="app-view-section view-stack hidden">
+      <div class="keepsake-card">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Direct Photo &amp; Video Storage (IndexedDB Binary Blobs)</span>
+            <h2 class="section-title">Memories Vault</h2>
+          </div>
+
+          <div class="btn-row">
+            <label for="direct-upload-photos-input" class="btn-primary">+ Upload Photos</label>
+            <input id="direct-upload-photos-input" type="file" accept="image/*" multiple class="hidden" />
+
+            <label for="direct-upload-videos-input" class="btn-primary">+ Upload Videos</label>
+            <input id="direct-upload-videos-input" type="file" accept="video/*" multiple class="hidden" />
+
+            <button id="open-add-memory-btn" type="button" class="btn-secondary">+ Add by URL / Caption</button>
+          </div>
+        </div>
+
+        <div id="memories-dropzone" class="upload-dropzone">
+          <p style="font-family:var(--font-display);font-size:1.45rem;color:var(--text-main);margin-bottom:4px;">
+            Drop Photos or Videos Here to Save Instantly
+          </p>
+          <p style="font-size:0.8rem;color:var(--text-muted);">
+            Supports multiple photos (JPG, PNG, WEBP) and videos (MP4 H.264, MOV, WEBM) stored directly as binary Blobs on your device.
+          </p>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="filter-pills">
+            <button type="button" data-mem-filter="all" class="mem-filter-btn active">All (<span id="count-mem-all">0</span>)</button>
+            <button type="button" data-mem-filter="image" class="mem-filter-btn">Photos (<span id="count-mem-photos">0</span>)</button>
+            <button type="button" data-mem-filter="video" class="mem-filter-btn">Videos (<span id="count-mem-videos">0</span>)</button>
+          </div>
+          <div style="width:min(280px, 100%);">
+            <input id="memory-search-input" type="search" placeholder="Search title or caption..." class="field-input" />
+          </div>
+        </div>
+
+        <div id="memories-grid" class="memories-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: NOTES & BACKUP ==================== -->
+    <section data-app-section="notes-backup" class="app-view-section view-stack hidden">
+      <!-- Love Notes Reader & Composer -->
+      <div class="keepsake-card">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Mga Sulat Para sa Disyembre 7</span>
+            <h2 class="section-title">Anniversary Love Notes</h2>
+          </div>
+          <div class="btn-row">
+            <button id="random-note-btn" type="button" class="btn-secondary">Surprise Note</button>
+            <button id="open-compose-modal-btn" type="button" class="btn-primary">+ Write Love Note</button>
+          </div>
+        </div>
+
+        <div style="padding:24px;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);background:rgba(8,4,6,0.86);display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.16em;color:var(--rose-gold);">
+            <span id="note-category-badge">1st Anniversary Wish</span>
+            <span id="note-counter-badge" style="color:var(--text-muted);">Note 1 of 3</span>
+          </div>
+          <blockquote id="note-body-display" class="font-display" style="margin:0;font-style:italic;font-size:clamp(1.45rem,2.6vw,1.95rem);line-height:1.45;color:var(--text-main);"></blockquote>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;">
+            <span id="note-author-display" style="font-size:0.84rem;color:var(--champagne);font-weight:500;"></span>
+            <div class="btn-row">
+              <button id="delete-custom-note-btn" type="button" class="btn-ghost">Delete Note</button>
+              <button id="prev-note-btn" type="button" class="btn-secondary">← Prev</button>
+              <button id="next-note-btn" type="button" class="btn-secondary">Next →</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="notes-pill-list" class="btn-row" style="margin-top:16px;"></div>
+      </div>
+
+      <!-- Backup, Reset & Deployment Checklist -->
+      <div class="keepsake-card">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Data &amp; Hosting Controls</span>
+            <h2 class="section-title">Backup &amp; Deployment Checklist</h2>
+          </div>
+        </div>
+
+        <p id="storage-status-summary" style="font-size:0.84rem;color:var(--text-muted);margin-bottom:18px;">
+          Loading device storage summary...
+        </p>
+
+        <div class="btn-row" style="margin-bottom:22px;">
+          <button id="export-backup-btn" type="button" class="btn-primary">Export JSON Backup</button>
+          <label for="import-backup-file" class="btn-secondary">Import JSON Backup</label>
+          <input id="import-backup-file" type="file" accept="application/json,.json" class="hidden" />
+          <button id="reset-media-defaults-btn" type="button" class="btn-secondary">Reset to ./media/ Defaults</button>
+          <button id="reset-all-data-btn" type="button" class="btn-ghost">Reset All Data</button>
+        </div>
+
+        <div style="padding:20px;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);background:rgba(8,4,6,0.88);">
+          <span class="eyebrow">How to Publish Online</span>
+          <h3 style="font-size:1.55rem;color:var(--text-main);margin-bottom:8px;">CodePen &amp; ./media/ Folder Deployment Guide</h3>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:14px;">
+            <strong>1. CodePen (Copy-Paste):</strong> Copy this entire <code style="color:var(--champagne);">index.html</code> file into the HTML panel on CodePen, click <strong>Save</strong>, and select <strong>Change View → Full Page View</strong> to copy your shareable link.<br />
+            <strong>2. GitHub Pages / Tiiny.host / Netlify (With Pre-Loaded Photos &amp; Videos):</strong> Place <code style="color:var(--champagne);">index.html</code> next to a <code style="color:var(--champagne);">media</code> folder containing these exact filenames:
+          </p>
+          <div class="grid-2" style="gap:10px;font-size:0.78rem;">
+            <div style="padding:10px 12px;border-radius:var(--radius-md);border:1px solid rgba(232,195,165,0.12);background:rgba(20,5,10,0.65);">
+              <strong style="color:var(--champagne);">Overview Couple Photo:</strong> <code style="color:var(--text-main);">./media/couple-overview.jpg</code>
+            </div>
+            <div style="padding:10px 12px;border-radius:var(--radius-md);border:1px solid rgba(232,195,165,0.12);background:rgba(20,5,10,0.65);">
+              <strong style="color:var(--champagne);">Whole Photo of Us:</strong> <code style="color:var(--text-main);">./media/couple-whole.jpg</code>
+            </div>
+            <div style="padding:10px 12px;border-radius:var(--radius-md);border:1px solid rgba(232,195,165,0.12);background:rgba(20,5,10,0.65);">
+              <strong style="color:var(--champagne);">Journey Chapters 1–4:</strong> <code style="color:var(--text-main);">./media/journey-1.jpg</code> to <code style="color:var(--text-main);">./media/journey-4.jpg</code>
+            </div>
+            <div style="padding:10px 12px;border-radius:var(--radius-md);border:1px solid rgba(232,195,165,0.12);background:rgba(20,5,10,0.65);">
+              <strong style="color:var(--champagne);">Memories Vault:</strong> <code style="color:var(--text-main);">./media/memory-1.jpg</code>, <code style="color:var(--text-main);">memory-2.jpg</code>, <code style="color:var(--text-main);">memory-3.mp4</code>
+            </div>
+            <div style="grid-column:1 / -1;padding:10px 12px;border-radius:var(--radius-md);border:1px solid rgba(232,195,165,0.12);background:rgba(20,5,10,0.65);">
+              <strong style="color:var(--champagne);">Anniversary Songs:</strong> <code style="color:var(--text-main);">./media/song-1.mp3</code> &amp; <code style="color:var(--text-main);">./media/song-2.mp3</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p id="footer-couple-line" class="font-display" style="font-size:1.15rem;color:var(--text-main);margin-bottom:4px;">
+      AL-GERON &amp; JOYCE • 1st Anniversary (December 7)
+    </p>
+    <p>Tap anywhere on the background for rose-gold hearts • Press keys 1–5 to switch tabs</p>
+  </footer>
+
+  <!-- ==================== MODAL: ADD / EDIT MEMORY BY URL OR FILE ==================== -->
+  <div id="memory-modal" role="dialog" aria-modal="true" class="modal-backdrop hidden">
+    <div class="modal-panel">
+      <div class="section-header" style="margin-bottom:16px;">
+        <div>
+          <span class="eyebrow">Memories Vault</span>
+          <h3 id="memory-modal-title" style="font-size:1.75rem;">Add Memory</h3>
+        </div>
+        <button id="close-memory-modal-btn" type="button" class="btn-ghost" aria-label="Close">✕</button>
+      </div>
+
+      <form id="memory-form" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="grid-2">
+          <div>
+            <label for="memory-title-input" class="field-label">Title</label>
+            <input id="memory-title-input" type="text" maxlength="80" required placeholder="e.g., Disyembre 7 Date Night" class="field-input" />
+          </div>
+          <div>
+            <label for="memory-date-input" class="field-label">Date</label>
+            <input id="memory-date-input" type="date" required class="field-input" />
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label">Optional Device File (Photo or Video)</label>
+          <div class="btn-row">
+            <label for="memory-file-input" class="btn-primary">Choose File</label>
+            <input id="memory-file-input" type="file" accept="image/*,video/*" class="hidden" />
+            <button id="memory-paste-image-btn" type="button" class="btn-secondary">Paste Photo</button>
+          </div>
+          <p id="memory-file-status" style="font-size:0.76rem;color:var(--champagne);margin-top:6px;">
+            Choose a photo/video file from your device, or enter a direct URL below.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="memory-media-type" class="field-label">Media Type</label>
+            <select id="memory-media-type" class="field-select">
+              <option value="image">Photo</option>
+              <option value="video">Video</option>
+            </select>
+          </div>
+          <div>
+            <label for="memory-url-input" class="field-label">Direct Media URL / Path</label>
+            <input id="memory-url-input" type="text" placeholder="https://example.com/photo.jpg or ./media/..." class="field-input" />
+          </div>
+        </div>
+
+        <div>
+          <label for="memory-caption-input" class="field-label">Caption / Story</label>
+          <textarea id="memory-caption-input" rows="3" maxlength="400" placeholder="Write the story behind this moment..." class="field-textarea"></textarea>
+        </div>
+
+        <div class="btn-row" style="justify-content:flex-end;margin-top:4px;">
+          <button id="cancel-memory-modal-btn" type="button" class="btn-ghost">Cancel</button>
+          <button type="submit" class="btn-primary">Save Memory</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT JOURNEY CHAPTER ==================== -->
+  <div id="journey-chapter-modal" role="dialog" aria-modal="true" class="modal-backdrop hidden">
+    <div class="modal-panel">
+      <div class="section-header" style="margin-bottom:16px;">
+        <div>
+          <span class="eyebrow">Our Journey as a Couple</span>
+          <h3 id="journey-modal-title" style="font-size:1.75rem;">Add Journey Chapter</h3>
+        </div>
+        <button id="close-journey-modal-btn" type="button" class="btn-ghost" aria-label="Close">✕</button>
+      </div>
+
+      <form id="journey-chapter-form" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="grid-2">
+          <div>
+            <label for="journey-chapter-label-input" class="field-label">Chapter Tag</label>
+            <input id="journey-chapter-label-input" type="text" maxlength="40" required class="field-input" />
+          </div>
+          <div>
+            <label for="journey-date-input" class="field-label">Date</label>
+            <input id="journey-date-input" type="date" required class="field-input" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="journey-title-input" class="field-label">Chapter Title</label>
+            <input id="journey-title-input" type="text" maxlength="80" required class="field-input" />
+          </div>
+          <div>
+            <label for="journey-location-input" class="field-label">Place / Setting</label>
+            <input id="journey-location-input" type="text" maxlength="60" class="field-input" />
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label">Optional Chapter Photo</label>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <label for="journey-photo-file-input" class="btn-primary" style="padding:8px 13px;font-size:0.7rem;">Upload Photo</label>
+            <input id="journey-photo-file-input" type="file" accept="image/*" class="hidden" />
+            <button id="journey-photo-paste-btn" type="button" class="btn-secondary" style="padding:8px 12px;font-size:0.7rem;">Paste</button>
+            <button id="journey-photo-clear-btn" type="button" class="btn-ghost" style="padding:8px 11px;font-size:0.7rem;">Remove</button>
+            <span id="journey-photo-status" style="font-size:0.74rem;color:var(--text-muted);">No photo attached</span>
+          </div>
+          <input id="journey-photo-url-input" type="text" placeholder="Or paste photo URL / ./media/journey-5.jpg..." class="field-input" />
+        </div>
+
+        <div>
+          <label for="journey-story-input" class="field-label">Chapter Story</label>
+          <textarea id="journey-story-input" rows="4" maxlength="700" required class="field-textarea"></textarea>
+        </div>
+
+        <div class="btn-row" style="justify-content:flex-end;">
+          <button id="cancel-journey-modal-btn" type="button" class="btn-ghost">Cancel</button>
+          <button type="submit" class="btn-primary">Save Chapter</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LOVE NOTE COMPOSER ==================== -->
+  <div id="love-note-modal" role="dialog" aria-modal="true" class="modal-backdrop hidden">
+    <div class="modal-panel">
+      <div class="section-header" style="margin-bottom:16px;">
+        <h3 style="font-size:1.75rem;">Write a Love Note</h3>
+        <button id="close-note-modal-btn" type="button" class="btn-ghost">✕</button>
+      </div>
+      <form id="love-note-form" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="grid-2">
+          <div>
+            <label for="note-category-input" class="field-label">Category</label>
+            <input id="note-category-input" type="text" maxlength="40" value="1st Anniversary Letter" class="field-input" />
+          </div>
+          <div>
+            <label for="note-author-input" class="field-label">From</label>
+            <input id="note-author-input" type="text" maxlength="50" value="AL-GERON to JOYCE" class="field-input" />
+          </div>
+        </div>
+        <div>
+          <label for="note-message-input" class="field-label">Message</label>
+          <textarea id="note-message-input" rows="4" maxlength="600" required placeholder="Isulat ang iyong mensahe para sa Disyembre 7..." class="field-textarea"></textarea>
+        </div>
+        <div class="btn-row" style="justify-content:flex-end;">
+          <button id="cancel-note-modal-btn" type="button" class="btn-ghost">Cancel</button>
+          <button type="submit" class="btn-primary">Save Love Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: FULL-SCREEN PHOTO / VIDEO LIGHTBOX ==================== -->
+  <div id="memory-viewer-modal" role="dialog" aria-modal="true" class="modal-backdrop hidden">
+    <div class="modal-panel wide">
+      <div class="section-header" style="margin-bottom:14px;">
+        <div>
+          <span id="viewer-memory-date" class="eyebrow"></span>
+          <h3 id="viewer-memory-title" style="font-size:1.85rem;"></h3>
+        </div>
+        <button id="close-viewer-modal-btn" type="button" class="btn-ghost">✕ Close</button>
+      </div>
+      <div id="viewer-media-container" style="display:flex;align-items:center;justify-content:center;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);background:#050204;padding:12px;"></div>
+      <p id="viewer-memory-caption" style="margin-top:14px;font-size:0.9rem;color:var(--text-main);"></p>
+    </div>
+  </div>
+
+  <!-- ==================== SELF-CONTAINED JAVASCRIPT APPLICATION ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ==================== CONSTANTS & DEFAULT DATA ====================
+      const STORAGE_KEYS = {
+        PROFILE: 'ag_joyce_dec7_profile_v2',
+        COUPLE_EXTRAS: 'ag_joyce_dec7_couple_v2',
+        WHOLE_PHOTO: 'ag_joyce_dec7_whole_photo_v2',
+        JOURNEY_CHAPTERS: 'ag_joyce_dec7_journey_v2',
+        MEMORIES_META: 'ag_joyce_dec7_memories_meta_v2',
+        MUSIC_PLAYLIST: 'ag_joyce_dec7_music_playlist_v3',
+        NOTES: 'ag_joyce_dec7_notes_v2',
+        ACTIVE_VIEW: 'ag_joyce_dec7_view_v2',
+      };
+
+      const DEFAULT_PROFILE = {
+        partnerOne: 'AL-GERON',
+        partnerTwo: 'JOYCE',
+        startDate: '2025-12-07',
+        tagline: 'Isang buong taon ng pagmamahalan, tawanan, at pagpili sa isa’t isa araw-araw—mula Disyembre 7, 2025 hanggang sa ating unang anibersaryo at habambuhay.',
+      };
+
+      const DEFAULT_COUPLE_EXTRAS = {
+        couplePhotoBlobKey: '',
+        couplePhotoUrl: './media/couple-overview.jpg',
+        avatarOneBlobKey: '',
+        avatarOneUrl: '',
+        avatarTwoBlobKey: '',
+        avatarTwoUrl: '',
+        p1Nickname: 'Al-Geron',
+        p1Role: 'Your Forever Partner & Best Friend',
+        p1Bio: 'Laging nandito para sumuporta, magpatawa, at mahalin ka sa bawat araw mula Disyembre 7.',
+        p2Nickname: 'Joyce (Adi)',
+        p2Role: 'Adi • My Heart, Home & Happiness',
+        p2Bio: 'Ang pinakamagandang regalo sa buhay ko—ang pahinga, inspirasyon, at tahanan ko.',
+        bio: 'Mula Disyembre 7, 2025, bawat simpleng araw ay naging paborito naming alaala. Magkasama sa tawanan, pangarap, at pagharap sa lahat ng bukas—Happy 1st Anniversary, Adi!',
+      };
+
+      const DEFAULT_WHOLE_PHOTO = {
+        blobKey: '',
+        url: './media/couple-whole.jpg',
+        date: '2026-12-07',
+        caption: 'AL-GERON & JOYCE — Magkahawak-kamay sa ating Unang Anibersaryo (Disyembre 7, 2026).',
+      };
+
+      const DEFAULT_JOURNEY_CHAPTERS = [
+        {
+          id: 'jchap-1',
+          chapterLabel: 'Chapter 01 • Disyembre 7, 2025',
+          date: '2025-12-07',
+          title: 'Unang Simula — Disyembre Siete',
+          location: 'Araw ng Simula',
+          photoBlobKey: '',
+          photoUrl: './media/journey-1.jpg',
+          story: 'Noong Disyembre 7, 2025 nagsimula ang opisyal na kwento nina Al-Geron at Joyce—isang araw na nagbago sa lahat at naging simula ng pinakamasayang taon.',
+        },
+        {
+          id: 'jchap-2',
+          chapterLabel: 'Chapter 02 • Pagkilala at Tiwala',
+          date: '2026-03-07',
+          title: 'Mula Magkaibigan Hanggang Tayo',
+          location: 'Mga Kwentuhan at Tawanan',
+          photoBlobKey: '',
+          photoUrl: './media/journey-2.jpg',
+          story: 'Sa bawat mahabang usapan, kulitan, at pagdadamayan, mas lalo nating nakilala ang isa’t isa at naging sandalan sa hirap at saya.',
+        },
+        {
+          id: 'jchap-3',
+          chapterLabel: 'Chapter 03 • Kalahating Taon',
+          date: '2026-06-07',
+          title: 'Mga Simpleng Araw at Tahanan',
+          location: 'Bawat Date at Lakad',
+          photoBlobKey: '',
+          photoUrl: './media/journey-3.jpg',
+          story: 'Anim na buwan ng pagpapatunay na kahit saan tayo magpunta, basta magkasama tayo ay parang nasa tahanan na.',
+        },
+        {
+          id: 'jchap-4',
+          chapterLabel: 'Chapter 04 • Disyembre 7, 2026',
+          date: '2026-12-07',
+          title: 'Unang Anibersaryo — Disyembre 7, 2026',
+          location: '365 Araw ng Pagmamahal',
+          photoBlobKey: '',
+          photoUrl: './media/journey-4.jpg',
+          story: 'Isang buong taon na puno ng pasasalamat at pagmamahal. Happy 1st Anniversary, Joyce—marami pang Disyembre 7 ang sabay nating ipagdiriwang!',
+        },
+      ];
+
+      function createDefaultMemories() {
+        return [
+          {
+            id: 'mem-default-1',
+            title: 'Disyembre 7 Favorite Snapshot',
+            date: '2025-12-07',
+            mediaType: 'image',
+            blobKey: '',
+            url: './media/memory-1.jpg',
+            caption: 'Pre-linked mula sa ./media/memory-1.jpg — AL-GERON & JOYCE',
+          },
+          {
+            id: 'mem-default-2',
+            title: 'Masayang Araw Magkasama',
+            date: '2026-06-07',
+            mediaType: 'image',
+            blobKey: '',
+            url: './media/memory-2.jpg',
+            caption: 'Pre-linked mula sa ./media/memory-2.jpg — AL-GERON & JOYCE',
+          },
+          {
+            id: 'mem-default-3',
+            title: '1st Anniversary Video Highlight',
+            date: '2026-12-07',
+            mediaType: 'video',
+            blobKey: '',
+            url: './media/memory-3.mp4',
+            caption: 'Pre-linked mula sa ./media/memory-3.mp4 — Disyembre 7 Keepsake',
+          },
+        ];
+      }
+
+      const DEFAULT_NOTES = [
+        {
+          id: 'note-1',
+          category: '1st Anniversary Wish',
+          author: 'AL-GERON to JOYCE (Adi)',
+          body: 'Happy 1st Anniversary, Adi! Mula noong Disyembre 7, 2025, binigyan mo ng kulay at saya ang bawat araw ko. Salamat sa pagmamahal, pag-unawa, at sa pagiging kakampi ko sa lahat.',
+          custom: false,
+        },
+        {
+          id: 'note-2',
+          category: 'Puso at Pangako',
+          author: 'JOYCE to AL-GERON',
+          body: 'Isang taon na tayo at ikaw pa rin ang paborito kong kasama sa bawat kwento at pangarap. Happy 1st Anniversary sa ating dalawa—mahal na mahal kita!',
+          custom: false,
+        },
+        {
+          id: 'note-3',
+          category: 'Disyembre Siete',
+          author: 'AL-GERON & JOYCE',
+          body: '365 days of choosing each other—sa tawanan, tampuhan, at lahat ng tagumpay. Cheers to our 1st Anniversary and forever!',
+          custom: false,
+        },
+      ];
+
+      function createDefaultMusicState() {
+        return {
+          activeTrackIndex: 0,
+          autoAdvance: true,
+          loopCurrent: false,
+          volume: 0.85,
+          tracks: [
+            {
+              id: 'song-slot-1',
+              title: 'Disyembre Siete (Para Kay Joyce)',
+              artistOrNote: 'Song 1 • ./media/song-1.mp3',
+              blobKey: '',
+              url: './media/song-1.mp3',
+              lockedSlot: true,
+            },
+            {
+              id: 'song-slot-2',
+              title: 'Ikaw at Ako Habambuhay',
+              artistOrNote: 'Song 2 • ./media/song-2.mp3',
+              blobKey: '',
+              url: './media/song-2.mp3',
+              lockedSlot: true,
+            },
+          ],
+        };
+      }
+
+      // ==================== INDEXEDDB BINARY BLOB + JSON STORAGE ====================
+      const DB_NAME = 'AlGeronJoyceAnnivDB';
+      const STATE_STORE = 'stateStore';
+      const BLOB_STORE = 'mediaBlobs';
+      const activeObjectUrls = new Map();
+
+      function openAnnivDB() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) {
+            reject(new Error('IndexedDB unavailable'));
+            return;
+          }
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(STATE_STORE)) {
+              db.createObjectStore(STATE_STORE);
+            }
+            if (!db.objectStoreNames.contains(BLOB_STORE)) {
+              db.createObjectStore(BLOB_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveBlobToIDB(blobKey, blob) {
+        const db = await openAnnivDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(BLOB_STORE, 'readwrite');
+          tx.objectStore(BLOB_STORE).put(blob, blobKey);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+        if (activeObjectUrls.has(blobKey)) {
+          URL.revokeObjectURL(activeObjectUrls.get(blobKey));
+        }
+        const objUrl = URL.createObjectURL(blob);
+        activeObjectUrls.set(blobKey, objUrl);
+        return objUrl;
+      }
+
+      async function getBlobUrlFromIDB(blobKey) {
+        if (!blobKey) return '';
+        if (activeObjectUrls.has(blobKey)) {
+          return activeObjectUrls.get(blobKey);
+        }
+        try {
+          const db = await openAnnivDB();
+          const blob = await new Promise((resolve, reject) => {
+            const tx = db.transaction(BLOB_STORE, 'readonly');
+            const req = tx.objectStore(BLOB_STORE).get(blobKey);
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+          if (blob instanceof Blob) {
+            const objUrl = URL.createObjectURL(blob);
+            activeObjectUrls.set(blobKey, objUrl);
+            return objUrl;
+          }
+        } catch (_) {}
+        return '';
+      }
+
+      async function deleteBlobFromIDB(blobKey) {
+        if (!blobKey) return;
+        if (activeObjectUrls.has(blobKey)) {
+          URL.revokeObjectURL(activeObjectUrls.get(blobKey));
+          activeObjectUrls.delete(blobKey);
+        }
+        try {
+          const db = await openAnnivDB();
+          await new Promise((resolve) => {
+            const tx = db.transaction(BLOB_STORE, 'readwrite');
+            tx.objectStore(BLOB_STORE).delete(blobKey);
+            tx.oncomplete = resolve;
+            tx.onerror = resolve;
+          });
+        } catch (_) {}
+      }
+
+      async function writeStateRecord(key, value) {
+        try {
+          const db = await openAnnivDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STATE_STORE, 'readwrite');
+            tx.objectStore(STATE_STORE).put(value, key);
+            tx.oncomplete = resolve;
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (_) {}
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (_) {}
+      }
+
+      async function readStateRecord(key, fallback) {
+        try {
+          const db = await openAnnivDB();
+          const val = await new Promise((resolve, reject) => {
+            const tx = db.transaction(STATE_STORE, 'readonly');
+            const req = tx.objectStore(STATE_STORE).get(key);
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+          if (val !== undefined) return val;
+        } catch (_) {}
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw !== null) return JSON.parse(raw);
+        } catch (_) {}
+        return fallback;
+      }
+
+      async function clearAllDatabase() {
+        activeObjectUrls.forEach((url) => URL.revokeObjectURL(url));
+        activeObjectUrls.clear();
+        try {
+          const db = await openAnnivDB();
+          await new Promise((resolve) => {
+            const tx = db.transaction([STATE_STORE, BLOB_STORE], 'readwrite');
+            tx.objectStore(STATE_STORE).clear();
+            tx.objectStore(BLOB_STORE).clear();
+            tx.oncomplete = resolve;
+            tx.onerror = resolve;
+          });
+        } catch (_) {}
+        Object.values(STORAGE_KEYS).forEach((k) => {
+          try { localStorage.removeItem(k); } catch (_) {}
+        });
+      }
+
+      // ==================== APPLICATION STATE ====================
+      let profile = { ...DEFAULT_PROFILE };
+      let coupleExtras = { ...DEFAULT_COUPLE_EXTRAS };
+      let wholePhoto = { ...DEFAULT_WHOLE_PHOTO };
+      let journeyChapters = DEFAULT_JOURNEY_CHAPTERS.map((c) => ({ ...c }));
+      let memories = createDefaultMemories();
+      let musicState = createDefaultMusicState();
+      let notes = DEFAULT_NOTES.map((n) => ({ ...n }));
+      let activeView = 'overview';
+      let memoryFilter = 'all';
+      let memorySearchQuery = '';
+      let editingMemoryId = null;
+      let pendingMemoryBlob = null;
+      let editingJourneyId = null;
+      let pendingJourneyBlob = null;
+      let currentNoteIndex = 0;
+
+      // ==================== DOM REFERENCES ====================
+      const els = {
+        viewSections: Array.from(document.querySelectorAll('.app-view-section')),
+        viewButtons: Array.from(document.querySelectorAll('.app-view-btn')),
+        toastBanner: document.getElementById('toast-banner'),
+        canvas: document.getElementById('celebration-canvas'),
+
+        headerCoupleTitle: document.getElementById('header-couple-title'),
+        headerDateSubtitle: document.getElementById('header-date-subtitle'),
+        heroAnniversaryBadge: document.getElementById('hero-anniversary-badge'),
+        heroCoupleNames: document.getElementById('hero-couple-names'),
+        heroTagline: document.getElementById('hero-tagline'),
+        counterModeLabel: document.getElementById('counter-mode-label'),
+        countYears: document.getElementById('count-years'),
+        countMonths: document.getElementById('count-months'),
+        countDays: document.getElementById('count-days'),
+        countHours: document.getElementById('count-hours'),
+        countMinutes: document.getElementById('count-minutes'),
+        countSeconds: document.getElementById('count-seconds'),
+        footerCoupleLine: document.getElementById('footer-couple-line'),
+
+        statMemoriesCount: document.getElementById('stat-memories-count'),
+        statChaptersCount: document.getElementById('stat-chapters-count'),
+        statNotesCount: document.getElementById('stat-notes-count'),
+        statSongsCount: document.getElementById('stat-songs-count'),
+
+        celebrateBurstBtn: document.getElementById('celebrate-burst-btn'),
+        togglePersonalizeBtn: document.getElementById('toggle-personalize-btn'),
+        personalizeForm: document.getElementById('personalize-form'),
+        cancelPersonalizeBtn: document.getElementById('cancel-personalize-btn'),
+        inputPartnerOne: document.getElementById('input-partner-one'),
+        inputPartnerTwo: document.getElementById('input-partner-two'),
+        inputStartDate: document.getElementById('input-start-date'),
+        inputTagline: document.getElementById('input-tagline'),
+
+        overviewCouplePhotoFrame: document.getElementById('overview-couple-photo-frame'),
+        overviewCouplePhotoImg: document.getElementById('overview-couple-photo-img'),
+        overviewCouplePhotoPlaceholder: document.getElementById('overview-couple-photo-placeholder'),
+        overviewCouplePhotoFile: document.getElementById('overview-couple-photo-file'),
+        overviewCouplePhotoPasteBtn: document.getElementById('overview-couple-photo-paste-btn'),
+        overviewCouplePhotoClearBtn: document.getElementById('overview-couple-photo-clear-btn'),
+        overviewCouplePhotoUrl: document.getElementById('overview-couple-photo-url'),
+        overviewPhotoFullscreenBtn: document.getElementById('overview-photo-fullscreen-btn'),
+        overviewBioPreview: document.getElementById('overview-bio-preview'),
+        overviewRecentMemories: document.getElementById('overview-recent-memories'),
+
+        wholePhotoFrame: document.getElementById('whole-photo-frame'),
+        wholePhotoImg: document.getElementById('whole-photo-img'),
+        wholePhotoPlaceholder: document.getElementById('whole-photo-placeholder'),
+        wholePhotoFileInput: document.getElementById('whole-photo-file-input'),
+        wholePhotoPasteBtn: document.getElementById('whole-photo-paste-btn'),
+        wholePhotoFullscreenBtn: document.getElementById('whole-photo-fullscreen-btn'),
+        wholePhotoClearBtn: document.getElementById('whole-photo-clear-btn'),
+        wholePhotoDateInput: document.getElementById('whole-photo-date-input'),
+        wholePhotoCaptionInput: document.getElementById('whole-photo-caption-input'),
+        wholePhotoUrlInput: document.getElementById('whole-photo-url-input'),
+
+        journeyChaptersList: document.getElementById('journey-chapters-list'),
+        openAddJourneyBtn: document.getElementById('open-add-journey-btn'),
+        resetJourneyChaptersBtn: document.getElementById('reset-journey-chapters-btn'),
+        journeyChapterModal: document.getElementById('journey-chapter-modal'),
+        journeyModalTitle: document.getElementById('journey-modal-title'),
+        closeJourneyModalBtn: document.getElementById('close-journey-modal-btn'),
+        cancelJourneyModalBtn: document.getElementById('cancel-journey-modal-btn'),
+        journeyChapterForm: document.getElementById('journey-chapter-form'),
+        journeyChapterLabelInput: document.getElementById('journey-chapter-label-input'),
+        journeyDateInput: document.getElementById('journey-date-input'),
+        journeyTitleInput: document.getElementById('journey-title-input'),
+        journeyLocationInput: document.getElementById('journey-location-input'),
+        journeyPhotoFileInput: document.getElementById('journey-photo-file-input'),
+        journeyPhotoPasteBtn: document.getElementById('journey-photo-paste-btn'),
+        journeyPhotoClearBtn: document.getElementById('journey-photo-clear-btn'),
+        journeyPhotoStatus: document.getElementById('journey-photo-status'),
+        journeyPhotoUrlInput: document.getElementById('journey-photo-url-input'),
+        journeyStoryInput: document.getElementById('journey-story-input'),
+
+        profileP1Name: document.getElementById('profile-p1-name'),
+        profileP2Name: document.getElementById('profile-p2-name'),
+        profileP1RolePreview: document.getElementById('profile-p1-role-preview'),
+        profileP2RolePreview: document.getElementById('profile-p2-role-preview'),
+        p1NicknameInput: document.getElementById('p1-nickname-input'),
+        p1RoleInput: document.getElementById('p1-role-input'),
+        p1BioInput: document.getElementById('p1-bio-input'),
+        p2NicknameInput: document.getElementById('p2-nickname-input'),
+        p2RoleInput: document.getElementById('p2-role-input'),
+        p2BioInput: document.getElementById('p2-bio-input'),
+        avatarOneImg: document.getElementById('avatar-one-img'),
+        avatarOneInitial: document.getElementById('avatar-one-initial'),
+        avatarOneFile: document.getElementById('avatar-one-file'),
+        avatarOnePasteBtn: document.getElementById('avatar-one-paste-btn'),
+        avatarOneClearBtn: document.getElementById('avatar-one-clear-btn'),
+        avatarOneUrl: document.getElementById('avatar-one-url'),
+        avatarTwoImg: document.getElementById('avatar-two-img'),
+        avatarTwoInitial: document.getElementById('avatar-two-initial'),
+        avatarTwoFile: document.getElementById('avatar-two-file'),
+        avatarTwoPasteBtn: document.getElementById('avatar-two-paste-btn'),
+        avatarTwoClearBtn: document.getElementById('avatar-two-clear-btn'),
+        avatarTwoUrl: document.getElementById('avatar-two-url'),
+        coupleBioInput: document.getElementById('couple-bio-input'),
+        bioSaveIndicator: document.getElementById('bio-save-indicator'),
+
+        addExtraSongBtn: document.getElementById('add-extra-song-btn'),
+        playlistAutoAdvanceBtn: document.getElementById('playlist-auto-advance-btn'),
+        toggleChimeBtn: document.getElementById('toggle-chime-btn'),
+        nowPlayingBadge: document.getElementById('now-playing-badge'),
+        songDisplayTitle: document.getElementById('song-display-title'),
+        songSourceLabel: document.getElementById('song-source-label'),
+        songPrevTrackBtn: document.getElementById('song-prev-track-btn'),
+        songPlayPauseBtn: document.getElementById('song-play-pause-btn'),
+        songNextTrackBtn: document.getElementById('song-next-track-btn'),
+        songLoopBtn: document.getElementById('song-loop-btn'),
+        songCurrentTime: document.getElementById('song-current-time'),
+        songSeekSlider: document.getElementById('song-seek-slider'),
+        songDurationTime: document.getElementById('song-duration-time'),
+        songVolumeSlider: document.getElementById('song-volume-slider'),
+        songsPlaylistContainer: document.getElementById('songs-playlist-container'),
+        audioPlayer: document.getElementById('anniversary-audio-player'),
+
+        directUploadPhotosInput: document.getElementById('direct-upload-photos-input'),
+        directUploadVideosInput: document.getElementById('direct-upload-videos-input'),
+        memoriesDropzone: document.getElementById('memories-dropzone'),
+        openAddMemoryBtn: document.getElementById('open-add-memory-btn'),
+        memFilterButtons: Array.from(document.querySelectorAll('.mem-filter-btn')),
+        countMemAll: document.getElementById('count-mem-all'),
+        countMemPhotos: document.getElementById('count-mem-photos'),
+        countMemVideos: document.getElementById('count-mem-videos'),
+        memorySearchInput: document.getElementById('memory-search-input'),
+        memoriesGrid: document.getElementById('memories-grid'),
+
+        memoryModal: document.getElementById('memory-modal'),
+        memoryModalTitle: document.getElementById('memory-modal-title'),
+        closeMemoryModalBtn: document.getElementById('close-memory-modal-btn'),
+        cancelMemoryModalBtn: document.getElementById('cancel-memory-modal-btn'),
+        memoryForm: document.getElementById('memory-form'),
+        memoryTitleInput: document.getElementById('memory-title-input'),
+        memoryDateInput: document.getElementById('memory-date-input'),
+        memoryFileInput: document.getElementById('memory-file-input'),
+        memoryPasteImageBtn: document.getElementById('memory-paste-image-btn'),
+        memoryFileStatus: document.getElementById('memory-file-status'),
+        memoryMediaType: document.getElementById('memory-media-type'),
+        memoryUrlInput: document.getElementById('memory-url-input'),
+        memoryCaptionInput: document.getElementById('memory-caption-input'),
+
+        randomNoteBtn: document.getElementById('random-note-btn'),
+        openComposeModalBtn: document.getElementById('open-compose-modal-btn'),
+        noteCategoryBadge: document.getElementById('note-category-badge'),
+        noteCounterBadge: document.getElementById('note-counter-badge'),
+        noteBodyDisplay: document.getElementById('note-body-display'),
+        noteAuthorDisplay: document.getElementById('note-author-display'),
+        deleteCustomNoteBtn: document.getElementById('delete-custom-note-btn'),
+        prevNoteBtn: document.getElementById('prev-note-btn'),
+        nextNoteBtn: document.getElementById('next-note-btn'),
+        notesPillList: document.getElementById('notes-pill-list'),
+        loveNoteModal: document.getElementById('love-note-modal'),
+        closeNoteModalBtn: document.getElementById('close-note-modal-btn'),
+        cancelNoteModalBtn: document.getElementById('cancel-note-modal-btn'),
+        loveNoteForm: document.getElementById('love-note-form'),
+        noteCategoryInput: document.getElementById('note-category-input'),
+        noteAuthorInput: document.getElementById('note-author-input'),
+        noteMessageInput: document.getElementById('note-message-input'),
+
+        storageStatusSummary: document.getElementById('storage-status-summary'),
+        exportBackupBtn: document.getElementById('export-backup-btn'),
+        importBackupFile: document.getElementById('import-backup-file'),
+        resetMediaDefaultsBtn: document.getElementById('reset-media-defaults-btn'),
+        resetAllDataBtn: document.getElementById('reset-all-data-btn'),
+
+        memoryViewerModal: document.getElementById('memory-viewer-modal'),
+        viewerMemoryDate: document.getElementById('viewer-memory-date'),
+        viewerMemoryTitle: document.getElementById('viewer-memory-title'),
+        closeViewerModalBtn: document.getElementById('close-viewer-modal-btn'),
+        viewerMediaContainer: document.getElementById('viewer-media-container'),
+        viewerMemoryCaption: document.getElementById('viewer-memory-caption'),
+      };
+
+      // ==================== HELPERS ====================
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toastBanner.textContent = msg;
+        els.toastBanner.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toastBanner.classList.add('hidden'), 3500);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatReadableDate(isoStr) {
+        if (!isoStr) return '';
+        const parts = isoStr.split('-');
+        if (parts.length !== 3) return isoStr;
+        const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        if (Number.isNaN(dt.getTime())) return isoStr;
+        return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+
+      function formatSeconds(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${String(s).padStart(2, '0')}`;
+      }
+
+      async function resolveMediaSource(blobKey, fallbackUrl) {
+        if (blobKey) {
+          const objUrl = await getBlobUrlFromIDB(blobKey);
+          if (objUrl) return objUrl;
+        }
+        return fallbackUrl || '';
+      }
+
+      function attachImageFallback(imgEl) {
+        if (!imgEl || imgEl.dataset.fallbackBound === '1') return;
+        imgEl.dataset.fallbackBound = '1';
+        imgEl.addEventListener('error', () => {
+          const src = imgEl.getAttribute('src') || '';
+          if (!src || src.startsWith('blob:')) return;
+          imgEl.classList.add('hidden');
+          const stage = imgEl.closest('.photo-stage, .whole-photo-stage');
+          const placeholder = stage ? stage.querySelector('.empty-frame-msg') : null;
+          if (placeholder) {
+            placeholder.classList.remove('hidden');
+          }
+        });
+      }
+
+      async function pasteBlobFromClipboard(onBlobReady) {
+        try {
+          if (!navigator.clipboard || !navigator.clipboard.read) {
+            showToast('Clipboard paste unavailable here; please use Upload Photo.');
+            return;
+          }
+          const items = await navigator.clipboard.read();
+          for (const item of items) {
+            const imgType = item.types.find((t) => t.startsWith('image/'));
+            if (imgType) {
+              const blob = await item.getType(imgType);
+              await onBlobReady(blob);
+              return;
+            }
+          }
+          showToast('No image found on clipboard.');
+        } catch (_) {
+          showToast('Clipboard blocked. Please select an image file instead.');
+        }
+      }
+
+      // ==================== AMBIENT ROSE-GOLD HEARTS & WEB AUDIO CHIME ====================
+      let audioCtx = null;
+      function playSoftChime(freq = 523.25) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.25, now + 0.35);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.58);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.6);
+        } catch (_) {}
+      }
+
+      const particles = [];
+      const ctx = els.canvas.getContext('2d');
+
+      function resizeCanvas() {
+        els.canvas.width = window.innerWidth;
+        els.canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function spawnBurst(x, y, count = 16) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+          const speed = 1.2 + Math.random() * 2.8;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            size: 5 + Math.random() * 6,
+            alpha: 0.95,
+            isHeart: i % 2 === 0,
+            color: i % 3 === 0 ? '#fdf6f8' : i % 2 === 0 ? '#e8c3a5' : '#9e1941',
+          });
+        }
+      }
+
+      function drawHeart(c, x, y, size) {
+        c.beginPath();
+        const top = size * 0.3;
+        c.moveTo(x, y + top);
+        c.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + top);
+        c.bezierCurveTo(x - size / 2, y + (size + top) / 2, x, y + (size + top) / 1.4, x, y + size);
+        c.bezierCurveTo(x, y + (size + top) / 1.4, x + size / 2, y + (size + top) / 2, x + size / 2, y + top);
+        c.bezierCurveTo(x + size / 2, y, x, y, x, y + top);
+        c.closePath();
+        c.fill();
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, els.canvas.width, els.canvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.025;
+          p.alpha -= 0.013;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+          if (p.isHeart) {
+            drawHeart(ctx, p.x, p.y, p.size * 1.4);
+          } else {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * 0.45, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+        requestAnimationFrame(animateParticles);
+      }
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('button, a, input, textarea, select, label, video, .stat-pill-card')) {
+          spawnBurst(e.clientX, e.clientY, 10);
+        }
+      });
+
+      els.celebrateBurstBtn.addEventListener('click', () => {
+        spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.35, 34);
+        playSoftChime(659.25);
+        showToast(`Happy 1st Anniversary, ${profile.partnerOne} & ${profile.partnerTwo}! ♥`);
+      });
+
+      // ==================== 5-TAB NAVIGATION ====================
+      function setActiveView(viewName, persist = true) {
+        const valid = ['overview', 'journey', 'couple-song', 'memories', 'notes-backup'];
+        activeView = valid.includes(viewName) ? viewName : 'overview';
+
+        els.viewSections.forEach((sec) => {
+          sec.classList.toggle('hidden', sec.getAttribute('data-app-section') !== activeView);
+        });
+        els.viewButtons.forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-app-view') === activeView);
+        });
+        if (persist) {
+          writeStateRecord(STORAGE_KEYS.ACTIVE_VIEW, activeView);
+        }
+      }
+
+      document.querySelectorAll('[data-app-view]').forEach((el) => {
+        el.addEventListener('click', () => {
+          setActiveView(el.getAttribute('data-app-view'), true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('[data-jump-overview]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          setActiveView('overview', true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // ==================== LIVE REAL-TIME COUNTER ====================
+      function updateCounter() {
+        const parts = (profile.startDate || '2025-12-07').split('-');
+        const start = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 0, 0, 0);
+        const now = new Date();
+        const isFuture = now.getTime() < start.getTime();
+        const earlier = isFuture ? now : start;
+        const later = isFuture ? start : now;
+
+        els.counterModeLabel.textContent = isFuture
+          ? `Countdown to ${formatReadableDate(profile.startDate)}`
+          : `Time Together Since ${formatReadableDate(profile.startDate)}`;
+
+        let years = later.getFullYear() - earlier.getFullYear();
+        let months = later.getMonth() - earlier.getMonth();
+        let days = later.getDate() - earlier.getDate();
+        let hours = later.getHours() - earlier.getHours();
+        let minutes = later.getMinutes() - earlier.getMinutes();
+        let seconds = later.getSeconds() - earlier.getSeconds();
+
+        if (seconds < 0) { seconds += 60; minutes -= 1; }
+        if (minutes < 0) { minutes += 60; hours -= 1; }
+        if (hours < 0) { hours += 24; days -= 1; }
+        if (days < 0) {
+          const prevMonthDays = new Date(later.getFullYear(), later.getMonth(), 0).getDate();
+          days += prevMonthDays;
+          months -= 1;
+        }
+        if (months < 0) { months += 12; years -= 1; }
+
+        els.countYears.textContent = String(Math.max(0, years));
+        els.countMonths.textContent = String(Math.max(0, months));
+        els.countDays.textContent = String(Math.max(0, days));
+        els.countHours.textContent = String(Math.max(0, hours)).padStart(2, '0');
+        els.countMinutes.textContent = String(Math.max(0, minutes)).padStart(2, '0');
+        els.countSeconds.textContent = String(Math.max(0, seconds)).padStart(2, '0');
+      }
+
+      function updateSummaryCounters() {
+        els.statMemoriesCount.textContent = String(memories.length);
+        els.statChaptersCount.textContent = String(journeyChapters.length);
+        els.statNotesCount.textContent = String(notes.length);
+        els.statSongsCount.textContent = String((musicState.tracks || []).length);
+
+        const photos = memories.filter((m) => m.mediaType === 'image').length;
+        const videos = memories.filter((m) => m.mediaType === 'video').length;
+        const songs = (musicState.tracks || []).length;
+        els.storageStatusSummary.textContent =
+          `Saved on this device: ${photos} photos • ${videos} videos • ${songs} playlist tracks • ${journeyChapters.length} journey chapters • ${notes.length} love notes.`;
+      }
+
+      // ==================== PROFILE & COUPLE PHOTO UI ====================
+      async function renderProfileUI() {
+        const p1 = profile.partnerOne || 'AL-GERON';
+        const p2 = profile.partnerTwo || 'JOYCE';
+        const startStr = formatReadableDate(profile.startDate || '2025-12-07');
+        const sp = (profile.startDate || '2025-12-07').split('-');
+        const firstAnnivDate = `${Number(sp[0]) + 1}-${sp[1]}-${sp[2]}`;
+
+        els.headerCoupleTitle.textContent = `${p1} & ${p2}`;
+        els.headerDateSubtitle.textContent = `1st Anniversary • ${startStr}`;
+        els.heroAnniversaryBadge.textContent = `Since ${startStr} • Celebrating Our 1st Anniversary on ${formatReadableDate(firstAnnivDate)}`;
+        els.heroCoupleNames.innerHTML = `${escapeHtml(p1)} <span class="amp">&amp;</span> ${escapeHtml(p2)}`;
+        els.heroTagline.textContent = profile.tagline || DEFAULT_PROFILE.tagline;
+        els.footerCoupleLine.textContent = `${p1} & ${p2} • 1st Anniversary (${formatReadableDate(firstAnnivDate)})`;
+
+        els.profileP1Name.textContent = coupleExtras.p1Nickname || p1;
+        els.profileP2Name.textContent = coupleExtras.p2Nickname || p2;
+        els.profileP1RolePreview.textContent = coupleExtras.p1Role || DEFAULT_COUPLE_EXTRAS.p1Role;
+        els.profileP2RolePreview.textContent = coupleExtras.p2Role || DEFAULT_COUPLE_EXTRAS.p2Role;
+
+        els.p1NicknameInput.value = coupleExtras.p1Nickname || p1;
+        els.p1RoleInput.value = coupleExtras.p1Role || DEFAULT_COUPLE_EXTRAS.p1Role;
+        els.p1BioInput.value = coupleExtras.p1Bio || DEFAULT_COUPLE_EXTRAS.p1Bio;
+
+        els.p2NicknameInput.value = coupleExtras.p2Nickname || p2;
+        els.p2RoleInput.value = coupleExtras.p2Role || DEFAULT_COUPLE_EXTRAS.p2Role;
+        els.p2BioInput.value = coupleExtras.p2Bio || DEFAULT_COUPLE_EXTRAS.p2Bio;
+
+        els.avatarOneInitial.textContent = (coupleExtras.p1Nickname || p1).charAt(0).toUpperCase() || 'A';
+        els.avatarTwoInitial.textContent = (coupleExtras.p2Nickname || p2).charAt(0).toUpperCase() || 'J';
+
+        const av1Src = await resolveMediaSource(coupleExtras.avatarOneBlobKey, coupleExtras.avatarOneUrl);
+        if (av1Src) {
+          els.avatarOneImg.src = av1Src;
+          els.avatarOneImg.classList.remove('hidden');
+          els.avatarOneInitial.classList.add('hidden');
+        } else {
+          els.avatarOneImg.classList.add('hidden');
+          els.avatarOneInitial.classList.remove('hidden');
+        }
+        els.avatarOneUrl.value = coupleExtras.avatarOneUrl || '';
+
+        const av2Src = await resolveMediaSource(coupleExtras.avatarTwoBlobKey, coupleExtras.avatarTwoUrl);
+        if (av2Src) {
+          els.avatarTwoImg.src = av2Src;
+          els.avatarTwoImg.classList.remove('hidden');
+          els.avatarTwoInitial.classList.add('hidden');
+        } else {
+          els.avatarTwoImg.classList.add('hidden');
+          els.avatarTwoInitial.classList.remove('hidden');
+        }
+        els.avatarTwoUrl.value = coupleExtras.avatarTwoUrl || '';
+
+        const coupleSrc = await resolveMediaSource(coupleExtras.couplePhotoBlobKey, coupleExtras.couplePhotoUrl);
+        if (coupleSrc) {
+          attachImageFallback(els.overviewCouplePhotoImg);
+          els.overviewCouplePhotoImg.src = coupleSrc;
+          els.overviewCouplePhotoImg.classList.remove('hidden');
+          els.overviewCouplePhotoPlaceholder.classList.add('hidden');
+        } else {
+          els.overviewCouplePhotoImg.removeAttribute('src');
+          els.overviewCouplePhotoImg.classList.add('hidden');
+          els.overviewCouplePhotoPlaceholder.classList.remove('hidden');
+        }
+        els.overviewCouplePhotoUrl.value = coupleExtras.couplePhotoUrl || '';
+
+        els.coupleBioInput.value = coupleExtras.bio || '';
+        els.overviewBioPreview.textContent = coupleExtras.bio || DEFAULT_COUPLE_EXTRAS.bio;
+        updateCounter();
+      }
+
+      els.togglePersonalizeBtn.addEventListener('click', () => {
+        els.inputPartnerOne.value = profile.partnerOne;
+        els.inputPartnerTwo.value = profile.partnerTwo;
+        els.inputStartDate.value = profile.startDate;
+        els.inputTagline.value = profile.tagline;
+        els.personalizeForm.classList.toggle('hidden');
+      });
+
+      els.cancelPersonalizeBtn.addEventListener('click', () => {
+        els.personalizeForm.classList.add('hidden');
+      });
+
+      els.personalizeForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        profile.partnerOne = els.inputPartnerOne.value.trim() || 'AL-GERON';
+        profile.partnerTwo = els.inputPartnerTwo.value.trim() || 'JOYCE';
+        profile.startDate = els.inputStartDate.value || '2025-12-07';
+        profile.tagline = els.inputTagline.value.trim() || DEFAULT_PROFILE.tagline;
+        await writeStateRecord(STORAGE_KEYS.PROFILE, profile);
+        await renderProfileUI();
+        els.personalizeForm.classList.add('hidden');
+        showToast('Couple names & anniversary date saved!');
+      });
+
+      // Featured Couple Photo Handlers
+      els.overviewCouplePhotoFile.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const key = 'couple-overview-photo';
+        await saveBlobToIDB(key, file);
+        coupleExtras.couplePhotoBlobKey = key;
+        coupleExtras.couplePhotoUrl = '';
+        await writeStateRecord(STORAGE_KEYS.COUPLE_EXTRAS, coupleExtras);
+        await renderProfileUI();
+        showToast('Our Couple Photo saved!');
+        e.target.value = '';
+      });
+
+      els.overviewCouplePhotoPasteBtn.addEventListener('click', () => {
+        pasteBlobFromClipboard(async (blob) => {
+          const key = 'couple-overview-photo';
+          await saveBlobToIDB(key, blob);
+          coupleExtras.couplePhotoBlobKey = key;
+          coupleExtras.couplePhotoUrl = '';
+          await writeStateRecord(STORAGE_KEYS.COUPLE_EXTRAS, coupleExtras);
+          await renderProfileUI();
+          showToast('Pasted couple photo saved!');
+        });
+      });
+
+      els.overviewCouplePhotoUrl.addEventListener('change', async () => {
+        const url = els.overviewCouplePhotoUrl.value.trim();
+        if (url && coupleExtras.couplePhotoBlobKey) {
+          await deleteBlobFromIDB(coupleExtras.couplePhotoBlobKey);
+          coupleExtras.couplePhotoBlobKey = '';
+        }
+        coupleExtras.couplePhotoUrl = url;
+        await writeStateRecord(STORAGE_KEYS.COUPLE_EXTRAS, coupleExtras);
+        await renderProfileUI();
+        showToast('Couple photo URL updated.');
+      });
+
+      els.overviewCouplePhotoClearBtn.addEventListener('click', async () => {
+        if (coupleExtras.couplePhotoBlobKey) {
+          await deleteBlobFromIDB(coupleExtras.couplePhotoBlobKey);
+          coupleExtras.couplePhotoBlobKey = '';
+        }
+        coupleExtras.couplePhotoUrl = '';
+        await writeStateRecord(STORAGE_KEYS.COUPLE_EXTRAS, coupleExtras);
+        await renderProfileUI();
+        showToast('Couple photo cleared.');
+      });
+
+      async function openFeaturedCouplePhotoLightbox() {
+        const src = await resolveMediaSource(coupleExtras.couplePhotoBlobKey, coupleExtras.couplePhotoUrl);
+        if (!src || els.overviewCouplePhotoImg.classList.contains('hidden')) {
+          showToast('Upload a couple photo first to view full-screen.');
+          return;
+        }
+        openLightbox({
+          title: `${profile.partnerOne} & ${profile.partnerTwo}`,
+          date: profile.startDate,
+          mediaType: 'image',
+          src,
+          caption: coupleExtras.bio,
+        });
+      }
+
+      els.overviewCouplePhotoFrame.addEventListener('click', openFeaturedCouplePhotoLightbox);
+      els.overviewPhotoFullscreenBtn.addEventListener('click', openFeaturedCouplePhotoLightbox);
+
+      // Partner Avatars & Auto-Saving Profile Fields
+      function bindPartnerAvatar(fileEl, pasteBtn, clearBtn, urlEl, blobProp, urlProp, fixedKey) {
+        fileEl.addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          await saveBlobToIDB(fixedKey, file);
+          coupleExtras[blobProp] = fixedKey;
+          coupleExtras[urlProp] = '';
+          await writeStateRecord(STORAGE_KEYS.COUPLE_EXTRAS, coupleExtras);
+          await renderProfileUI();
+          showToast('Profile avatar saved!');
+          e.target.value = '';
+        });
+
+        pasteBtn.addEventListener('click', () => {
+          pasteBlobFromClipboard(async (blob) => {
+            await saveBlobToIDB(fixedKey, blob);
+            coupleExtras[blobProp] = fixedKey;
+            coupleExtras[urlProp] = '';
+            await writeStateRecord(STORAGE_KEYS.COUPLE_EXTRAS, coupleExtras);
+            await renderProfileUI();
+            showToast('Pasted avatar saved!');
+          });
+        });
+
+        clearBtn.addEventListener('click', async () => {
+          if (coupleExtras[blobProp]) {
+            await deleteBlobFromIDB(coupleExtras[blobProp]);
+            coupleExtras[blobProp] = '';
+          }
+          coupleExtras[urlProp] = '';
+          await writeStateRecord(STORAGE_KEYS.COUPLE_EXTRAS, coupleExtras);
+          await renderProfileUI();
+          showToast('Avatar reset.');
+        });
+
+        urlEl.addEventListener('change', async () => {
+          const url = urlEl.value.trim();
+          if (url && coupleExtras[blobProp]) {
+            await deleteBlobFromIDB(coupleExtras[blobProp]);
+            coupleExtras[blobProp] = '';
+          }
+          coupleExtras[urlProp] = url;
+          await writeStateRecord(STORAGE_KEYS.COUPLE_EXTRAS, coupleExtras);
+          await renderProfileUI();
+          showToast('Avatar URL updated.');
+        });
+      }
+
+      bindPartnerAvatar(els.avatarOneFile, els.avatarOnePasteBtn, els.avatarOneClearBtn, els.avatarOneUrl, 'avatarOneBlobKey', 'avatarOneUrl', 'avatar-partner-1');
+      bindPartnerAvatar(els.avatarTwoFile, els.avatarTwoPasteBtn, els.avatarTwoClearBtn, els.avatarTwoUrl, 'avatarTwoBlobKey', 'avatarTwoUrl', 'avatar-partner-2');
+
+      let bioSaveTimer = null;
+      function scheduleCoupleExtrasAutoSave() {
+        coupleExtras.p1Nickname = els.p1NicknameInput.value;
+        coupleExtras.p1Role = els.p1RoleInput.value;
+        coupleExtras.p1Bio = els.p1BioInput.value;
+        coupleExtras.p2Nickname = els.p2NicknameInput.value;
+        coupleExtras.p2Role = els.p2RoleInput.value;
+        coupleExtras.p2Bio = els.p2BioInput.value;
+        coupleExtras.bio = els.coupleBioInput.value;
+
+        els.profileP1Name.textContent = coupleExtras.p1Nickname || profile.partnerOne;
+        els.profileP2Name.textContent = coupleExtras.p2Nickname || profile.partnerTwo;
+        els.profileP1RolePreview.textContent = coupleExtras.p1Role;
+        els.profileP2RolePreview.textContent = coupleExtras.p2Role;
+        els.overviewBioPreview.textContent = coupleExtras.bio;
+        els.bioSaveIndicator.textContent = 'Saving...';
+
+        clearTimeout(bioSaveTimer);
+        bioSaveTimer = setTimeout(async () => {
+          await writeStateRecord(STORAGE_KEYS.COUPLE_EXTRAS, coupleExtras);
+          els.bioSaveIndicator.textContent = 'Saved';
+        }, 280);
+      }
+
+      [
+        els.p1NicknameInput,
+        els.p1RoleInput,
+        els.p1BioInput,
+        els.p2NicknameInput,
+        els.p2RoleInput,
+        els.p2BioInput,
+        els.coupleBioInput,
+      ].forEach((inputEl) => {
+        inputEl.addEventListener('input', scheduleCoupleExtrasAutoSave);
+      });
+
+      // ==================== WHOLE PHOTO OF US & OUR JOURNEY ====================
+      async function renderWholePhotoUI() {
+        els.wholePhotoDateInput.value = wholePhoto.date || '2026-12-07';
+        if (els.wholePhotoCaptionInput.value !== (wholePhoto.caption || '')) {
+          els.wholePhotoCaptionInput.value = wholePhoto.caption || '';
+        }
+        const src = await resolveMediaSource(wholePhoto.blobKey, wholePhoto.url);
+        if (src) {
+          attachImageFallback(els.wholePhotoImg);
+          els.wholePhotoImg.src = src;
+          els.wholePhotoImg.classList.remove('hidden');
+          els.wholePhotoPlaceholder.classList.add('hidden');
+        } else {
+          els.wholePhotoImg.removeAttribute('src');
+          els.wholePhotoImg.classList.add('hidden');
+          els.wholePhotoPlaceholder.classList.remove('hidden');
+        }
+        els.wholePhotoUrlInput.value = wholePhoto.url || '';
+      }
+
+      els.wholePhotoFileInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const key = 'whole-couple-photo';
+        await saveBlobToIDB(key, file);
+        wholePhoto.blobKey = key;
+        wholePhoto.url = '';
+        await writeStateRecord(STORAGE_KEYS.WHOLE_PHOTO, wholePhoto);
+        await renderWholePhotoUI();
+        spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.4, 22);
+        showToast('Whole Photo of Us saved!');
+        e.target.value = '';
+      });
+
+      els.wholePhotoPasteBtn.addEventListener('click', () => {
+        pasteBlobFromClipboard(async (blob) => {
+          const key = 'whole-couple-photo';
+          await saveBlobToIDB(key, blob);
+          wholePhoto.blobKey = key;
+          wholePhoto.url = '';
+          await writeStateRecord(STORAGE_KEYS.WHOLE_PHOTO, wholePhoto);
+          await renderWholePhotoUI();
+          showToast('Pasted whole photo saved!');
+        });
+      });
+
+      els.wholePhotoUrlInput.addEventListener('change', async () => {
+        const url = els.wholePhotoUrlInput.value.trim();
+        if (url && wholePhoto.blobKey) {
+          await deleteBlobFromIDB(wholePhoto.blobKey);
+          wholePhoto.blobKey = '';
+        }
+        wholePhoto.url = url;
+        await writeStateRecord(STORAGE_KEYS.WHOLE_PHOTO, wholePhoto);
+        await renderWholePhotoUI();
+        showToast('Whole photo URL updated.');
+      });
+
+      els.wholePhotoDateInput.addEventListener('change', async () => {
+        wholePhoto.date = els.wholePhotoDateInput.value || '2026-12-07';
+        await writeStateRecord(STORAGE_KEYS.WHOLE_PHOTO, wholePhoto);
+        showToast('Photo date saved.');
+      });
+
+      let wholeCapTimer = null;
+      els.wholePhotoCaptionInput.addEventListener('input', () => {
+        wholePhoto.caption = els.wholePhotoCaptionInput.value;
+        clearTimeout(wholeCapTimer);
+        wholeCapTimer = setTimeout(() => writeStateRecord(STORAGE_KEYS.WHOLE_PHOTO, wholePhoto), 250);
+      });
+
+      els.wholePhotoClearBtn.addEventListener('click', async () => {
+        if (wholePhoto.blobKey) {
+          await deleteBlobFromIDB(wholePhoto.blobKey);
+          wholePhoto.blobKey = '';
+        }
+        wholePhoto.url = '';
+        await writeStateRecord(STORAGE_KEYS.WHOLE_PHOTO, wholePhoto);
+        await renderWholePhotoUI();
+        showToast('Whole photo cleared.');
+      });
+
+      async function openWholePhotoFullScreen() {
+        const src = await resolveMediaSource(wholePhoto.blobKey, wholePhoto.url);
+        if (!src || els.wholePhotoImg.classList.contains('hidden')) {
+          showToast('Upload your whole photo first to view full-screen.');
+          return;
+        }
+        openLightbox({
+          title: `${profile.partnerOne} & ${profile.partnerTwo} — Whole Photo of Us`,
+          date: wholePhoto.date || '2026-12-07',
+          mediaType: 'image',
+          src,
+          caption: wholePhoto.caption,
+        });
+      }
+
+      els.wholePhotoFullscreenBtn.addEventListener('click', openWholePhotoFullScreen);
+      els.wholePhotoFrame.addEventListener('click', openWholePhotoFullScreen);
+
+      async function renderJourneyChapters() {
+        els.journeyChaptersList.innerHTML = '';
+        if (!journeyChapters.length) {
+          els.journeyChaptersList.innerHTML = `
+            <div class="keepsake-card" style="text-align:center;">
+              <h3 style="font-size:1.65rem;margin-bottom:6px;">No Journey Chapters Yet</h3>
+              <p style="font-size:0.84rem;color:var(--text-muted);">Click “+ Add Journey Chapter” to write your story together.</p>
+            </div>
+          `;
+          updateSummaryCounters();
+          return;
+        }
+
+        for (let idx = 0; idx < journeyChapters.length; idx++) {
+          const chap = journeyChapters[idx];
+          const photoSrc = await resolveMediaSource(chap.photoBlobKey, chap.photoUrl);
+          const row = document.createElement('article');
+          row.className = 'journey-card';
+
+          row.innerHTML = `
+            <div class="journey-badge-num">${idx + 1}</div>
+            <div class="keepsake-card" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.16em;color:var(--rose-gold);">
+                <span>${escapeHtml(chap.chapterLabel || `Chapter 0${idx + 1}`)}</span>
+                <span style="color:var(--champagne);">${escapeHtml(formatReadableDate(chap.date))}${chap.location ? ` • ${escapeHtml(chap.location)}` : ''}</span>
+              </div>
+              <h3 style="font-size:1.75rem;color:var(--text-main);">${escapeHtml(chap.title)}</h3>
+              <p style="font-size:0.92rem;color:var(--text-muted);">${escapeHtml(chap.story)}</p>
+              ${photoSrc ? `
+                <div data-view-jphoto style="border-radius:var(--radius-md);border:1px solid var(--border-subtle);background:#050204;padding:8px;text-align:center;cursor:pointer;">
+                  <img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(chap.title)}" style="max-height:320px;max-width:100%;object-fit:contain;border-radius:8px;" />
+                </div>
+              ` : ''}
+              <div style="padding-top:12px;border-top:1px solid rgba(232,195,165,0.12);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;">
+                <div class="btn-row">
+                  <button type="button" data-up ${idx === 0 ? 'disabled' : ''} class="btn-ghost" style="padding:5px 10px;font-size:0.7rem;">↑ Move Up</button>
+                  <button type="button" data-down ${idx === journeyChapters.length - 1 ? 'disabled' : ''} class="btn-ghost" style="padding:5px 10px;font-size:0.7rem;">↓ Move Down</button>
+                </div>
+                <div class="btn-row">
+                  <button type="button" data-edit class="btn-secondary" style="padding:6px 12px;font-size:0.7rem;">Edit</button>
+                  <button type="button" data-del class="btn-ghost" style="padding:6px 11px;font-size:0.7rem;">Delete</button>
+                </div>
+              </div>
+            </div>
+          `;
+
+          const imgEl = row.querySelector('img');
+          const photoBox = row.querySelector('[data-view-jphoto]');
+          if (imgEl && photoBox) {
+            imgEl.addEventListener('error', () => {
+              photoBox.style.display = 'none';
+            });
+            photoBox.addEventListener('click', () => {
+              openLightbox({
+                title: chap.title,
+                date: chap.date,
+                mediaType: 'image',
+                src: photoSrc,
+                caption: chap.story,
+              });
+            });
+          }
+
+          row.querySelector('[data-up]').addEventListener('click', async () => {
+            if (idx === 0) return;
+            [journeyChapters[idx - 1], journeyChapters[idx]] = [journeyChapters[idx], journeyChapters[idx - 1]];
+            await writeStateRecord(STORAGE_KEYS.JOURNEY_CHAPTERS, journeyChapters);
+            renderJourneyChapters();
+          });
+
+          row.querySelector('[data-down]').addEventListener('click', async () => {
+            if (idx >= journeyChapters.length - 1) return;
+            [journeyChapters[idx], journeyChapters[idx + 1]] = [journeyChapters[idx + 1], journeyChapters[idx]];
+            await writeStateRecord(STORAGE_KEYS.JOURNEY_CHAPTERS, journeyChapters);
+            renderJourneyChapters();
+          });
+
+          row.querySelector('[data-edit]').addEventListener('click', () => openJourneyModal(chap));
+          row.querySelector('[data-del]').addEventListener('click', async () => {
+            if (chap.photoBlobKey) await deleteBlobFromIDB(chap.photoBlobKey);
+            journeyChapters = journeyChapters.filter((c) => c.id !== chap.id);
+            await writeStateRecord(STORAGE_KEYS.JOURNEY_CHAPTERS, journeyChapters);
+            renderJourneyChapters();
+            showToast('Journey chapter deleted.');
+          });
+
+          els.journeyChaptersList.appendChild(row);
+        }
+        updateSummaryCounters();
+      }
+
+      function openJourneyModal(existing = null) {
+        editingJourneyId = existing ? existing.id : null;
+        pendingJourneyBlob = null;
+        els.journeyChapterForm.reset();
+
+        if (existing) {
+          els.journeyModalTitle.textContent = 'Edit Journey Chapter';
+          els.journeyChapterLabelInput.value = existing.chapterLabel || '';
+          els.journeyDateInput.value = existing.date || '2026-12-07';
+          els.journeyTitleInput.value = existing.title || '';
+          els.journeyLocationInput.value = existing.location || '';
+          els.journeyPhotoUrlInput.value = existing.photoUrl || '';
+          els.journeyStoryInput.value = existing.story || '';
+          els.journeyPhotoStatus.textContent = (existing.photoBlobKey || existing.photoUrl) ? 'Photo attached' : 'No photo attached';
+        } else {
+          const n = String(journeyChapters.length + 1).padStart(2, '0');
+          els.journeyModalTitle.textContent = 'Add Journey Chapter';
+          els.journeyChapterLabelInput.value = `Chapter ${n} • Our Story`;
+          els.journeyDateInput.value = new Date().toISOString().slice(0, 10);
+          els.journeyPhotoStatus.textContent = 'No photo attached';
+        }
+        els.journeyChapterModal.classList.remove('hidden');
+      }
+
+      function closeJourneyModal() {
+        editingJourneyId = null;
+        pendingJourneyBlob = null;
+        els.journeyChapterModal.classList.add('hidden');
+      }
+
+      els.openAddJourneyBtn.addEventListener('click', () => openJourneyModal(null));
+      els.closeJourneyModalBtn.addEventListener('click', closeJourneyModal);
+      els.cancelJourneyModalBtn.addEventListener('click', closeJourneyModal);
+      els.journeyChapterModal.addEventListener('click', (e) => {
+        if (e.target === els.journeyChapterModal) closeJourneyModal();
+      });
+
+      els.journeyPhotoFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        pendingJourneyBlob = file;
+        els.journeyPhotoUrlInput.value = '';
+        els.journeyPhotoStatus.textContent = `Ready: ${file.name}`;
+        e.target.value = '';
+      });
+
+      els.journeyPhotoPasteBtn.addEventListener('click', () => {
+        pasteBlobFromClipboard((blob) => {
+          pendingJourneyBlob = blob;
+          els.journeyPhotoUrlInput.value = '';
+          els.journeyPhotoStatus.textContent = 'Pasted photo ready';
+        });
+      });
+
+      els.journeyPhotoClearBtn.addEventListener('click', () => {
+        pendingJourneyBlob = 'CLEAR';
+        els.journeyPhotoUrlInput.value = '';
+        els.journeyPhotoStatus.textContent = 'No photo attached';
+      });
+
+      els.journeyChapterForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = editingJourneyId || `jchap-${Date.now()}`;
+        const prev = journeyChapters.find((c) => c.id === id);
+        let photoBlobKey = prev ? prev.photoBlobKey : '';
+        let photoUrl = els.journeyPhotoUrlInput.value.trim();
+
+        if (pendingJourneyBlob === 'CLEAR') {
+          if (photoBlobKey) await deleteBlobFromIDB(photoBlobKey);
+          photoBlobKey = '';
+          photoUrl = '';
+        } else if (pendingJourneyBlob instanceof Blob) {
+          photoBlobKey = `jphoto-${id}`;
+          await saveBlobToIDB(photoBlobKey, pendingJourneyBlob);
+          photoUrl = '';
+        } else if (photoUrl && photoBlobKey) {
+          await deleteBlobFromIDB(photoBlobKey);
+          photoBlobKey = '';
+        }
+
+        const entry = {
+          id,
+          chapterLabel: els.journeyChapterLabelInput.value.trim() || 'Our Chapter',
+          date: els.journeyDateInput.value || '2026-12-07',
+          title: els.journeyTitleInput.value.trim(),
+          location: els.journeyLocationInput.value.trim(),
+          photoBlobKey,
+          photoUrl,
+          story: els.journeyStoryInput.value.trim(),
+        };
+
+        if (editingJourneyId) {
+          journeyChapters = journeyChapters.map((c) => (c.id === id ? entry : c));
+        } else {
+          journeyChapters.push(entry);
+        }
+
+        await writeStateRecord(STORAGE_KEYS.JOURNEY_CHAPTERS, journeyChapters);
+        await renderJourneyChapters();
+        closeJourneyModal();
+        spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, 20);
+        showToast('Journey chapter saved!');
+      });
+
+      els.resetJourneyChaptersBtn.addEventListener('click', async () => {
+        journeyChapters = DEFAULT_JOURNEY_CHAPTERS.map((c) => ({ ...c }));
+        await writeStateRecord(STORAGE_KEYS.JOURNEY_CHAPTERS, journeyChapters);
+        await renderJourneyChapters();
+        showToast('Journey chapters reset to defaults.');
+      });
+
+      // ==================== MULTI-SONG PLAYLIST PLAYER ====================
+      function getActiveTrack() {
+        if (!Array.isArray(musicState.tracks) || !musicState.tracks.length) {
+          musicState = createDefaultMusicState();
+        }
+        if (musicState.activeTrackIndex < 0 || musicState.activeTrackIndex >= musicState.tracks.length) {
+          musicState.activeTrackIndex = 0;
+        }
+        return musicState.tracks[musicState.activeTrackIndex];
+      }
+
+      async function loadTrackIntoAudioElement(track, autoPlay = false) {
+        const src = await resolveMediaSource(track.blobKey, track.url);
+        if (src) {
+          if (els.audioPlayer.src !== src) {
+            els.audioPlayer.src = src;
+          }
+          if (autoPlay) {
+            try {
+              await els.audioPlayer.play();
+            } catch (_) {
+              showToast('Could not play audio—upload a song file from your Music Library below.');
+            }
+          }
+        } else {
+          els.audioPlayer.pause();
+          els.audioPlayer.removeAttribute('src');
+          els.songCurrentTime.textContent = '0:00';
+          els.songDurationTime.textContent = '0:00';
+          els.songSeekSlider.value = '0';
+        }
+        updateAudioButtonText();
+      }
+
+      async function selectTrackByIndex(index, autoPlay = false) {
+        if (!musicState.tracks[index]) return;
+        musicState.activeTrackIndex = index;
+        await writeStateRecord(STORAGE_KEYS.MUSIC_PLAYLIST, musicState);
+        const track = getActiveTrack();
+        await loadTrackIntoAudioElement(track, autoPlay);
+        await renderMusicUI();
+      }
+
+      async function renderMusicUI() {
+        const track = getActiveTrack();
+        const idx = musicState.activeTrackIndex;
+
+        els.nowPlayingBadge.textContent = `Selected Track • Song ${idx + 1} of ${musicState.tracks.length}`;
+        els.songDisplayTitle.textContent = track.title || `Song ${idx + 1}`;
+        els.songLoopBtn.textContent = `Loop: ${musicState.loopCurrent ? 'On' : 'Off'}`;
+        els.playlistAutoAdvanceBtn.textContent = `Auto-Next Track: ${musicState.autoAdvance ? 'On' : 'Off'}`;
+        els.songVolumeSlider.value = String(musicState.volume ?? 0.85);
+
+        els.audioPlayer.loop = !!musicState.loopCurrent;
+        els.audioPlayer.volume = Number(musicState.volume ?? 0.85);
+
+        const activeSrc = await resolveMediaSource(track.blobKey, track.url);
+        if (activeSrc) {
+          if (els.audioPlayer.src !== activeSrc) {
+            els.audioPlayer.src = activeSrc;
+          }
+          els.songSourceLabel.textContent = track.blobKey
+            ? `Song ${idx + 1} loaded from your device Music Library`
+            : `Song ${idx + 1} linked to ${track.url}`;
+        } else {
+          els.audioPlayer.removeAttribute('src');
+          els.songSourceLabel.textContent = `No audio attached to Song ${idx + 1} yet—choose a song from your device below.`;
+        }
+
+        updateAudioButtonText();
+
+        els.songsPlaylistContainer.innerHTML = '';
+        for (let i = 0; i < musicState.tracks.length; i++) {
+          const item = musicState.tracks[i];
+          const isCurrent = i === idx;
+          const isCurrentlyPlaying = isCurrent && !els.audioPlayer.paused && !!els.audioPlayer.src;
+          const hasAudio = Boolean(item.blobKey || item.url);
+          const fileInputId = `song-file-input-${item.id}`;
+
+          const card = document.createElement('div');
+          card.className = `song-slot-card ${isCurrent ? 'is-playing' : ''}`;
+          card.innerHTML = `
+            <div class="song-slot-header">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+                <span class="track-badge">${isCurrentlyPlaying ? '♪ Playing' : `Song ${i + 1}`}</span>
+                <strong style="font-family:var(--font-display);font-size:1.38rem;color:var(--text-main);">${escapeHtml(item.title || `Song ${i + 1}`)}</strong>
+                <span style="font-size:0.74rem;color:${hasAudio ? 'var(--champagne)' : 'var(--text-muted)'};">
+                  ${item.blobKey ? '• Saved from Music Library' : item.url ? `• ${escapeHtml(item.url)}` : '• Empty Slot'}
+                </span>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" data-play-slot class="btn-primary" style="padding:7px 14px;font-size:0.7rem;">
+                  ${isCurrentlyPlaying ? '❚❚ Pause' : `▶ Play Song ${i + 1}`}
+                </button>
+                <label for="${fileInputId}" class="btn-secondary" style="padding:7px 13px;font-size:0.7rem;">
+                  Choose from Music Library
+                </label>
+                <input id="${fileInputId}" type="file" accept="audio/*" class="hidden" />
+                <button type="button" data-clear-slot class="btn-ghost" style="padding:7px 11px;font-size:0.7rem;">
+                  ${item.lockedSlot ? 'Clear Audio' : 'Remove Song'}
+                </button>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div>
+                <label class="field-label">Song ${i + 1} Title</label>
+                <input type="text" data-title-input maxlength="80" value="${escapeHtml(item.title || '')}" placeholder="Song title..." class="field-input" />
+              </div>
+              <div>
+                <label class="field-label">Artist / Dedication Note</label>
+                <input type="text" data-note-input maxlength="80" value="${escapeHtml(item.artistOrNote || '')}" placeholder="Artist or memory note..." class="field-input" />
+              </div>
+              <div>
+                <label class="field-label">Direct Audio URL / Path</label>
+                <input type="text" data-url-input value="${escapeHtml(item.url || '')}" placeholder="./media/song-1.mp3 or https://..." class="field-input" />
+              </div>
+            </div>
+          `;
+
+          card.querySelector('[data-play-slot]').addEventListener('click', async () => {
+            if (!hasAudio) {
+              showToast(`Choose an audio file from your Music Library for Song ${i + 1} first.`);
+              return;
+            }
+            if (musicState.activeTrackIndex === i) {
+              if (els.audioPlayer.paused) {
+                els.audioPlayer.play().catch(() => showToast('Audio file not found yet—upload from Music Library.'));
+              } else {
+                els.audioPlayer.pause();
+              }
+            } else {
+              await selectTrackByIndex(i, true);
+            }
+          });
+
+          const fileInput = card.querySelector(`#${fileInputId}`);
+          fileInput.addEventListener('change', async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const blobKey = `anniv-song-blob-${item.id}`;
+            await saveBlobToIDB(blobKey, file);
+            item.blobKey = blobKey;
+            item.url = '';
+            item.title = file.name.replace(/\.[^/.]+$/, '') || item.title;
+            musicState.activeTrackIndex = i;
+            await writeStateRecord(STORAGE_KEYS.MUSIC_PLAYLIST, musicState);
+            await loadTrackIntoAudioElement(item, false);
+            await renderMusicUI();
+            updateSummaryCounters();
+            showToast(`Saved "${item.title}" to Song ${i + 1}!`);
+            e.target.value = '';
+          });
+
+          card.querySelector('[data-title-input]').addEventListener('change', async (e) => {
+            item.title = e.target.value.trim() || `Song ${i + 1}`;
+            await writeStateRecord(STORAGE_KEYS.MUSIC_PLAYLIST, musicState);
+            await renderMusicUI();
+          });
+
+          card.querySelector('[data-note-input]').addEventListener('change', async (e) => {
+            item.artistOrNote = e.target.value.trim();
+            await writeStateRecord(STORAGE_KEYS.MUSIC_PLAYLIST, musicState);
+          });
+
+          card.querySelector('[data-url-input]').addEventListener('change', async (e) => {
+            const url = e.target.value.trim();
+            if (url && item.blobKey) {
+              await deleteBlobFromIDB(item.blobKey);
+              item.blobKey = '';
+            }
+            item.url = url;
+            musicState.activeTrackIndex = i;
+            await writeStateRecord(STORAGE_KEYS.MUSIC_PLAYLIST, musicState);
+            await loadTrackIntoAudioElement(item, false);
+            await renderMusicUI();
+            showToast(`Song ${i + 1} URL updated.`);
+          });
+
+          card.querySelector('[data-clear-slot]').addEventListener('click', async () => {
+            if (musicState.activeTrackIndex === i) {
+              els.audioPlayer.pause();
+            }
+            if (item.blobKey) {
+              await deleteBlobFromIDB(item.blobKey);
+              item.blobKey = '';
+            }
+            if (item.lockedSlot) {
+              item.url = '';
+              showToast(`Song ${i + 1} audio cleared.`);
+            } else {
+              musicState.tracks.splice(i, 1);
+              if (musicState.activeTrackIndex >= musicState.tracks.length) {
+                musicState.activeTrackIndex = Math.max(0, musicState.tracks.length - 1);
+              }
+              showToast('Song removed from playlist.');
+            }
+            await writeStateRecord(STORAGE_KEYS.MUSIC_PLAYLIST, musicState);
+            await renderMusicUI();
+            updateSummaryCounters();
+          });
+
+          els.songsPlaylistContainer.appendChild(card);
+        }
+        updateSummaryCounters();
+      }
+
+      function updateAudioButtonText() {
+        const playing = !els.audioPlayer.paused && !!els.audioPlayer.src;
+        els.songPlayPauseBtn.textContent = playing ? '❚❚ Pause' : '▶ Play';
+      }
+
+      els.addExtraSongBtn.addEventListener('click', async () => {
+        const nextNum = musicState.tracks.length + 1;
+        musicState.tracks.push({
+          id: `song-extra-${Date.now()}`,
+          title: `Special Song ${nextNum}`,
+          artistOrNote: 'AL-GERON & JOYCE',
+          blobKey: '',
+          url: '',
+          lockedSlot: false,
+        });
+        await writeStateRecord(STORAGE_KEYS.MUSIC_PLAYLIST, musicState);
+        await renderMusicUI();
+        showToast(`Song ${nextNum} slot added!`);
+      });
+
+      els.songPlayPauseBtn.addEventListener('click', async () => {
+        const track = getActiveTrack();
+        const src = await resolveMediaSource(track.blobKey, track.url);
+        if (!src) {
+          showToast('Choose a song from your Music Library in Song 1 or Song 2 first.');
+          return;
+        }
+        if (els.audioPlayer.src !== src) {
+          els.audioPlayer.src = src;
+        }
+        if (els.audioPlayer.paused) {
+          els.audioPlayer.play().catch(() => showToast('Audio file not found yet—upload from your Music Library.'));
+        } else {
+          els.audioPlayer.pause();
+        }
+      });
+
+      els.songPrevTrackBtn.addEventListener('click', async () => {
+        const prevIdx = (musicState.activeTrackIndex - 1 + musicState.tracks.length) % musicState.tracks.length;
+        await selectTrackByIndex(prevIdx, true);
+      });
+
+      els.songNextTrackBtn.addEventListener('click', async () => {
+        const nextIdx = (musicState.activeTrackIndex + 1) % musicState.tracks.length;
+        await selectTrackByIndex(nextIdx, true);
+      });
+
+      els.songLoopBtn.addEventListener('click', async () => {
+        musicState.loopCurrent = !musicState.loopCurrent;
+        await writeStateRecord(STORAGE_KEYS.MUSIC_PLAYLIST, musicState);
+        await renderMusicUI();
+      });
+
+      els.playlistAutoAdvanceBtn.addEventListener('click', async () => {
+        musicState.autoAdvance = !musicState.autoAdvance;
+        await writeStateRecord(STORAGE_KEYS.MUSIC_PLAYLIST, musicState);
+        await renderMusicUI();
+      });
+
+      els.toggleChimeBtn.addEventListener('click', () => {
+        playSoftChime(587.33);
+        spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.35, 16);
+        showToast('Romantic chime played ♪');
+      });
+
+      els.songVolumeSlider.addEventListener('input', async () => {
+        musicState.volume = Number(els.songVolumeSlider.value);
+        els.audioPlayer.volume = musicState.volume;
+        await writeStateRecord(STORAGE_KEYS.MUSIC_PLAYLIST, musicState);
+      });
+
+      els.audioPlayer.addEventListener('play', () => {
+        updateAudioButtonText();
+        renderMusicUI();
+      });
+      els.audioPlayer.addEventListener('pause', () => {
+        updateAudioButtonText();
+        renderMusicUI();
+      });
+      els.audioPlayer.addEventListener('ended', async () => {
+        if (!musicState.loopCurrent && musicState.autoAdvance && musicState.tracks.length > 1) {
+          for (let offset = 1; offset < musicState.tracks.length; offset++) {
+            const candidateIdx = (musicState.activeTrackIndex + offset) % musicState.tracks.length;
+            const candidate = musicState.tracks[candidateIdx];
+            if (candidate && (candidate.blobKey || candidate.url)) {
+              await selectTrackByIndex(candidateIdx, true);
+              return;
+            }
+          }
+        }
+        updateAudioButtonText();
+        renderMusicUI();
+      });
+      els.audioPlayer.addEventListener('timeupdate', () => {
+        const dur = els.audioPlayer.duration || 0;
+        const cur = els.audioPlayer.currentTime || 0;
+        els.songCurrentTime.textContent = formatSeconds(cur);
+        els.songDurationTime.textContent = formatSeconds(dur);
+        if (dur > 0) els.songSeekSlider.value = String(Math.floor((cur / dur) * 100));
+      });
+      els.songSeekSlider.addEventListener('input', () => {
+        const dur = els.audioPlayer.duration || 0;
+        if (dur > 0) els.audioPlayer.currentTime = (Number(els.songSeekSlider.value) / 100) * dur;
+      });
+
+      // ==================== MEMORIES VAULT (INDEXEDDB BINARY BLOBS) ====================
+      async function ingestDirectMediaFiles(fileList, forcedType = '') {
+        const files = Array.from(fileList || []);
+        if (!files.length) return;
+
+        let addedCount = 0;
+        for (const file of files) {
+          const isVideo = forcedType === 'video' || file.type.startsWith('video/');
+          const isImage = forcedType === 'image' || file.type.startsWith('image/');
+          if (!isVideo && !isImage) continue;
+
+          try {
+            const id = `mem-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+            const blobKey = `blob-${id}`;
+            await saveBlobToIDB(blobKey, file);
+
+            const cleanTitle = file.name.replace(/\.[^/.]+$/, '') || (isVideo ? 'Our Video Memory' : 'Our Photo Memory');
+            memories.unshift({
+              id,
+              title: cleanTitle,
+              date: new Date().toISOString().slice(0, 10),
+              mediaType: isVideo ? 'video' : 'image',
+              blobKey,
+              url: '',
+              caption: isVideo ? 'Saved video moment — AL-GERON & JOYCE' : 'Saved photo moment — AL-GERON & JOYCE',
+            });
+            addedCount += 1;
+          } catch (_) {
+            showToast(`Could not save "${file.name}". Check available browser storage.`);
+          }
+        }
+
+        if (addedCount > 0) {
+          await writeStateRecord(STORAGE_KEYS.MEMORIES_META, memories);
+          await renderMemories();
+          spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.4, 24);
+          playSoftChime(659.25);
+          showToast(`Saved ${addedCount} ${addedCount === 1 ? 'memory' : 'memories'} to your vault!`);
+        } else {
+          showToast('Please select valid photo or video files.');
+        }
+      }
+
+      els.directUploadPhotosInput.addEventListener('change', async (e) => {
+        await ingestDirectMediaFiles(e.target.files, 'image');
+        e.target.value = '';
+      });
+
+      els.directUploadVideosInput.addEventListener('change', async (e) => {
+        await ingestDirectMediaFiles(e.target.files, 'video');
+        e.target.value = '';
+      });
+
+      ['dragenter', 'dragover'].forEach((evt) => {
+        els.memoriesDropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          els.memoriesDropzone.classList.add('drag-over');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach((evt) => {
+        els.memoriesDropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          els.memoriesDropzone.classList.remove('drag-over');
+        });
+      });
+
+      els.memoriesDropzone.addEventListener('drop', async (e) => {
+        if (e.dataTransfer && e.dataTransfer.files) {
+          await ingestDirectMediaFiles(e.dataTransfer.files);
+        }
+      });
+
+      async function buildMemoryCardElement(mem) {
+        const src = await resolveMediaSource(mem.blobKey, mem.url);
+        const card = document.createElement('article');
+        card.className = 'memory-card';
+
+        const mediaHtml = mem.mediaType === 'video'
+          ? `
+            <div class="memory-media-box" data-open>
+              <video src="${escapeHtml(src)}" controls playsinline preload="metadata"></video>
+              <span class="media-badge">▶ Video</span>
+            </div>
+          `
+          : `
+            <div class="memory-media-box" data-open>
+              <img src="${escapeHtml(src)}" alt="${escapeHtml(mem.title)}" />
+              <span class="media-badge">Photo</span>
+            </div>
+          `;
+
+        card.innerHTML = `
+          <div>
+            ${mediaHtml}
+            <div class="memory-body">
+              <div style="display:flex;justify-content:space-between;font-size:0.68rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--rose-gold);">
+                <span>${escapeHtml(formatReadableDate(mem.date))}</span>
+                <span>${mem.mediaType === 'video' ? 'Video' : 'Photo'}</span>
+              </div>
+              <h3 style="font-size:1.45rem;color:var(--text-main);">${escapeHtml(mem.title)}</h3>
+              <p style="font-size:0.82rem;color:var(--text-muted);">${escapeHtml(mem.caption || '')}</p>
+            </div>
+          </div>
+          <div class="memory-footer">
+            <button type="button" data-open class="btn-secondary" style="padding:5px 11px;font-size:0.7rem;">Full View</button>
+            <div class="btn-row">
+              <button type="button" data-edit class="btn-ghost" style="padding:5px 10px;font-size:0.7rem;">Edit</button>
+              <button type="button" data-del class="btn-ghost" style="padding:5px 10px;font-size:0.7rem;">Delete</button>
+            </div>
+          </div>
+        `;
+
+        card.querySelectorAll('[data-open]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            if (e.target.tagName === 'VIDEO') return;
+            openLightbox({
+              title: mem.title,
+              date: mem.date,
+              mediaType: mem.mediaType,
+              src,
+              caption: mem.caption,
+            });
+          });
+        });
+
+        const imgEl = card.querySelector('img');
+        if (imgEl) {
+          imgEl.addEventListener('error', () => {
+            imgEl.style.display = 'none';
+            const box = card.querySelector('.memory-media-box');
+            if (box && !box.querySelector('.media-missing-note')) {
+              const note = document.createElement('div');
+              note.className = 'media-missing-note';
+              note.style.cssText = 'padding:16px;text-align:center;font-size:0.76rem;color:var(--text-muted);';
+              note.textContent = `Place ${src} in ./media/ or upload a photo.`;
+              box.appendChild(note);
+            }
+          });
+        }
+
+        const vidEl = card.querySelector('video');
+        if (vidEl) {
+          vidEl.addEventListener('error', () => {
+            const box = card.querySelector('.memory-media-box');
+            if (box && !box.querySelector('.media-missing-note')) {
+              const note = document.createElement('div');
+              note.className = 'media-missing-note';
+              note.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;font-size:0.76rem;color:var(--text-muted);background:rgba(7,4,6,0.9);pointer-events:none;';
+              note.textContent = `Place ${src} in ./media/ or upload a video.`;
+              box.appendChild(note);
+            }
+          });
+        }
+
+        card.querySelector('[data-edit]').addEventListener('click', () => openMemoryModal(mem));
+        card.querySelector('[data-del]').addEventListener('click', async () => {
+          if (mem.blobKey) await deleteBlobFromIDB(mem.blobKey);
+          memories = memories.filter((item) => item.id !== mem.id);
+          await writeStateRecord(STORAGE_KEYS.MEMORIES_META, memories);
+          await renderMemories();
+          showToast('Memory deleted.');
+        });
+
+        return card;
+      }
+
+      async function renderMemories() {
+        const photoCount = memories.filter((m) => m.mediaType === 'image').length;
+        const videoCount = memories.filter((m) => m.mediaType === 'video').length;
+        els.countMemAll.textContent = String(memories.length);
+        els.countMemPhotos.textContent = String(photoCount);
+        els.countMemVideos.textContent = String(videoCount);
+
+        const q = memorySearchQuery.trim().toLowerCase();
+        const filtered = memories.filter((m) => {
+          const typeOk = memoryFilter === 'all' || m.mediaType === memoryFilter;
+          const queryOk = !q || (m.title || '').toLowerCase().includes(q) || (m.caption || '').toLowerCase().includes(q);
+          return typeOk && queryOk;
+        });
+
+        els.memoriesGrid.innerHTML = '';
+        if (!filtered.length) {
+          els.memoriesGrid.innerHTML = `
+            <div style="grid-column:1 / -1;text-align:center;padding:34px 16px;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);background:rgba(8,4,6,0.7);">
+              <h3 style="font-size:1.6rem;margin-bottom:6px;">No Matching Memories Found</h3>
+              <p style="font-size:0.84rem;color:var(--text-muted);">
+                Click <strong>+ Upload Photos</strong> or <strong>+ Upload Videos</strong> above to add your favorite moments.
+              </p>
+            </div>
+          `;
+        } else {
+          for (const mem of filtered) {
+            els.memoriesGrid.appendChild(await buildMemoryCardElement(mem));
+          }
+        }
+
+        els.overviewRecentMemories.innerHTML = '';
+        const recent = memories.slice(0, 3);
+        if (!recent.length) {
+          els.overviewRecentMemories.innerHTML = `
+            <div style="grid-column:1 / -1;text-align:center;padding:24px;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);background:rgba(8,4,6,0.7);">
+              <p style="font-size:0.86rem;color:var(--text-muted);">
+                Your uploaded photos and videos will appear here. Click <strong>Open Full Vault →</strong> to upload!
+              </p>
+            </div>
+          `;
+        } else {
+          for (const mem of recent) {
+            els.overviewRecentMemories.appendChild(await buildMemoryCardElement(mem));
+          }
+        }
+        updateSummaryCounters();
+      }
+
+      els.memFilterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          memoryFilter = btn.getAttribute('data-mem-filter') || 'all';
+          els.memFilterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+          renderMemories();
+        });
+      });
+
+      els.memorySearchInput.addEventListener('input', () => {
+        memorySearchQuery = els.memorySearchInput.value;
+        renderMemories();
+      });
+
+      function openMemoryModal(existing = null) {
+        editingMemoryId = existing ? existing.id : null;
+        pendingMemoryBlob = null;
+        els.memoryForm.reset();
+
+        if (existing) {
+          els.memoryModalTitle.textContent = 'Edit Memory';
+          els.memoryTitleInput.value = existing.title || '';
+          els.memoryDateInput.value = existing.date || '2026-12-07';
+          els.memoryMediaType.value = existing.mediaType || 'image';
+          els.memoryUrlInput.value = existing.url || '';
+          els.memoryCaptionInput.value = existing.caption || '';
+          els.memoryFileStatus.textContent = 'Existing photo/video kept unless you choose a replacement file.';
+        } else {
+          els.memoryModalTitle.textContent = 'Add Memory by URL / File';
+          els.memoryDateInput.value = new Date().toISOString().slice(0, 10);
+          els.memoryMediaType.value = 'image';
+          els.memoryFileStatus.textContent = 'Choose a photo/video file from your device, or enter a direct URL below.';
+        }
+        els.memoryModal.classList.remove('hidden');
+      }
+
+      function closeMemoryModal() {
+        editingMemoryId = null;
+        pendingMemoryBlob = null;
+        els.memoryModal.classList.add('hidden');
+      }
+
+      els.openAddMemoryBtn.addEventListener('click', () => openMemoryModal(null));
+      els.closeMemoryModalBtn.addEventListener('click', closeMemoryModal);
+      els.cancelMemoryModalBtn.addEventListener('click', closeMemoryModal);
+      els.memoryModal.addEventListener('click', (e) => {
+        if (e.target === els.memoryModal) closeMemoryModal();
+      });
+
+      els.memoryFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        pendingMemoryBlob = file;
+        const detected = file.type.startsWith('video/') ? 'video' : 'image';
+        els.memoryMediaType.value = detected;
+        els.memoryUrlInput.value = '';
+        if (!els.memoryTitleInput.value.trim()) {
+          els.memoryTitleInput.value = file.name.replace(/\.[^/.]+$/, '');
+        }
+        els.memoryFileStatus.textContent = `Ready (${detected.toUpperCase()}): ${file.name}`;
+        e.target.value = '';
+      });
+
+      els.memoryPasteImageBtn.addEventListener('click', () => {
+        pasteBlobFromClipboard((blob) => {
+          pendingMemoryBlob = blob;
+          els.memoryMediaType.value = 'image';
+          els.memoryUrlInput.value = '';
+          els.memoryFileStatus.textContent = 'Pasted photo ready!';
+        });
+      });
+
+      els.memoryForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = editingMemoryId || `mem-${Date.now()}`;
+        const prev = memories.find((m) => m.id === id);
+        let blobKey = prev ? prev.blobKey : '';
+        let url = els.memoryUrlInput.value.trim();
+
+        if (pendingMemoryBlob instanceof Blob) {
+          blobKey = `blob-${id}`;
+          await saveBlobToIDB(blobKey, pendingMemoryBlob);
+          url = '';
+        } else if (url && blobKey) {
+          await deleteBlobFromIDB(blobKey);
+          blobKey = '';
+        }
+
+        if (!blobKey && !url) {
+          showToast('Please select a photo/video file or enter a direct URL.');
+          return;
+        }
+
+        const record = {
+          id,
+          title: els.memoryTitleInput.value.trim() || 'Our Memory',
+          date: els.memoryDateInput.value || '2026-12-07',
+          mediaType: els.memoryMediaType.value || 'image',
+          blobKey,
+          url,
+          caption: els.memoryCaptionInput.value.trim(),
+        };
+
+        if (editingMemoryId) {
+          memories = memories.map((m) => (m.id === id ? record : m));
+        } else {
+          memories.unshift(record);
+        }
+
+        await writeStateRecord(STORAGE_KEYS.MEMORIES_META, memories);
+        await renderMemories();
+        closeMemoryModal();
+        spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, 22);
+        playSoftChime(659.25);
+        showToast('Memory saved!');
+      });
+
+      // ==================== LOVE NOTES ====================
+      function renderNotes() {
+        if (!notes.length) notes = DEFAULT_NOTES.map((n) => ({ ...n }));
+        if (currentNoteIndex >= notes.length) currentNoteIndex = 0;
+        const note = notes[currentNoteIndex];
+
+        els.noteCategoryBadge.textContent = note.category || 'Love Note';
+        els.noteCounterBadge.textContent = `Note ${currentNoteIndex + 1} of ${notes.length}`;
+        els.noteBodyDisplay.textContent = `“${note.body}”`;
+        els.noteAuthorDisplay.textContent = `— ${note.author || `${profile.partnerOne} & ${profile.partnerTwo}`}`;
+        els.deleteCustomNoteBtn.classList.toggle('hidden', notes.length <= 1);
+
+        els.notesPillList.innerHTML = '';
+        notes.forEach((n, idx) => {
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = idx === currentNoteIndex ? 'btn-primary' : 'btn-secondary';
+          pill.style.padding = '6px 12px';
+          pill.style.fontSize = '0.7rem';
+          pill.textContent = `${idx + 1}. ${n.category}`;
+          pill.addEventListener('click', () => {
+            currentNoteIndex = idx;
+            renderNotes();
+          });
+          els.notesPillList.appendChild(pill);
+        });
+        updateSummaryCounters();
+      }
+
+      els.prevNoteBtn.addEventListener('click', () => {
+        currentNoteIndex = (currentNoteIndex - 1 + notes.length) % notes.length;
+        renderNotes();
+      });
+
+      els.nextNoteBtn.addEventListener('click', () => {
+        currentNoteIndex = (currentNoteIndex + 1) % notes.length;
+        renderNotes();
+      });
+
+      els.randomNoteBtn.addEventListener('click', () => {
+        if (notes.length > 1) {
+          let next = currentNoteIndex;
+          while (next === currentNoteIndex) next = Math.floor(Math.random() * notes.length);
+          currentNoteIndex = next;
+          renderNotes();
+        }
+        playSoftChime(587.33);
+      });
+
+      els.deleteCustomNoteBtn.addEventListener('click', async () => {
+        if (notes.length <= 1) return;
+        const target = notes[currentNoteIndex];
+        notes = notes.filter((n) => n.id !== target.id);
+        currentNoteIndex = Math.max(0, currentNoteIndex - 1);
+        await writeStateRecord(STORAGE_KEYS.NOTES, notes);
+        renderNotes();
+        showToast('Love note deleted.');
+      });
+
+      els.openComposeModalBtn.addEventListener('click', () => {
+        els.noteAuthorInput.value = `${profile.partnerOne} to ${profile.partnerTwo}`;
+        els.noteMessageInput.value = '';
+        els.loveNoteModal.classList.remove('hidden');
+      });
+
+      function closeNoteModal() {
+        els.loveNoteModal.classList.add('hidden');
+      }
+      els.closeNoteModalBtn.addEventListener('click', closeNoteModal);
+      els.cancelNoteModalBtn.addEventListener('click', closeNoteModal);
+      els.loveNoteModal.addEventListener('click', (e) => {
+        if (e.target === els.loveNoteModal) closeNoteModal();
+      });
+
+      els.loveNoteForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const body = els.noteMessageInput.value.trim();
+        if (!body) return;
+        notes.push({
+          id: `note-${Date.now()}`,
+          category: els.noteCategoryInput.value.trim() || 'Love Note',
+          author: els.noteAuthorInput.value.trim() || `${profile.partnerOne} & ${profile.partnerTwo}`,
+          body,
+          custom: true,
+        });
+        currentNoteIndex = notes.length - 1;
+        await writeStateRecord(STORAGE_KEYS.NOTES, notes);
+        renderNotes();
+        closeNoteModal();
+        spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, 22);
+        showToast('Love note saved!');
+      });
+
+      // ==================== LIGHTBOX & BACKUP CONTROLS ====================
+      function openLightbox({ title, date, mediaType, src, caption }) {
+        els.viewerMemoryDate.textContent = formatReadableDate(date);
+        els.viewerMemoryTitle.textContent = title || 'Memory';
+        els.viewerMemoryCaption.textContent = caption || '';
+        els.viewerMediaContainer.innerHTML = '';
+
+        if (mediaType === 'video') {
+          const vid = document.createElement('video');
+          vid.src = src;
+          vid.controls = true;
+          vid.autoplay = true;
+          vid.style.maxHeight = '66vh';
+          vid.style.width = '100%';
+          vid.style.borderRadius = '12px';
+          els.viewerMediaContainer.appendChild(vid);
+        } else {
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = title || 'Photo';
+          img.style.maxHeight = '68vh';
+          img.style.maxWidth = '100%';
+          img.style.objectFit = 'contain';
+          img.style.borderRadius = '12px';
+          els.viewerMediaContainer.appendChild(img);
+        }
+        els.memoryViewerModal.classList.remove('hidden');
+      }
+
+      function closeLightbox() {
+        els.viewerMediaContainer.innerHTML = '';
+        els.memoryViewerModal.classList.add('hidden');
+      }
+      els.closeViewerModalBtn.addEventListener('click', closeLightbox);
+      els.memoryViewerModal.addEventListener('click', (e) => {
+        if (e.target === els.memoryViewerModal) closeLightbox();
+      });
+
+      els.exportBackupBtn.addEventListener('click', () => {
+        const payload = {
+          version: 5,
+          exportedAt: new Date().toISOString(),
+          profile,
+          coupleExtras,
+          wholePhoto,
+          journeyChapters,
+          memories,
+          musicState,
+          notes,
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `AL-GERON-JOYCE-Dec7-Anniversary-Backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('JSON backup exported!');
+      });
+
+      els.importBackupFile.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const data = JSON.parse(await file.text());
+          if (data.profile) profile = { ...DEFAULT_PROFILE, ...data.profile };
+          if (data.coupleExtras) coupleExtras = { ...DEFAULT_COUPLE_EXTRAS, ...data.coupleExtras };
+          if (data.wholePhoto) wholePhoto = { ...DEFAULT_WHOLE_PHOTO, ...data.wholePhoto };
+          if (Array.isArray(data.journeyChapters)) journeyChapters = data.journeyChapters;
+          if (Array.isArray(data.memories)) memories = data.memories;
+          if (data.musicState && Array.isArray(data.musicState.tracks)) {
+            musicState = { ...createDefaultMusicState(), ...data.musicState };
+          }
+          if (Array.isArray(data.notes) && data.notes.length) notes = data.notes;
+
+          await Promise.all([
+            writeStateRecord(STORAGE_KEYS.PROFILE, profile),
+            writeStateRecord(STORAGE_KEYS.COUPLE_EXTRAS, coupleExtras),
+            writeStateRecord(STORAGE_KEYS.WHOLE_PHOTO, wholePhoto),
+            writeStateRecord(STORAGE_KEYS.JOURNEY_CHAPTERS, journeyChapters),
+            writeStateRecord(STORAGE_KEYS.MEMORIES_META, memories),
+            writeStateRecord(STORAGE_KEYS.MUSIC_PLAYLIST, musicState),
+            writeStateRecord(STORAGE_KEYS.NOTES, notes),
+          ]);
+
+          await renderProfileUI();
+          await renderWholePhotoUI();
+          await renderJourneyChapters();
+          await renderMusicUI();
+          await renderMemories();
+          renderNotes();
+          showToast('JSON backup imported!');
+        } catch (_) {
+          showToast('Invalid JSON backup file.');
+        }
+        e.target.value = '';
+      });
+
+      els.resetMediaDefaultsBtn.addEventListener('click', async () => {
+        coupleExtras = { ...DEFAULT_COUPLE_EXTRAS };
+        wholePhoto = { ...DEFAULT_WHOLE_PHOTO };
+        journeyChapters = DEFAULT_JOURNEY_CHAPTERS.map((c) => ({ ...c }));
+        memories = createDefaultMemories();
+        musicState = createDefaultMusicState();
+
+        await Promise.all([
+          writeStateRecord(STORAGE_KEYS.COUPLE_EXTRAS, coupleExtras),
+          writeStateRecord(STORAGE_KEYS.WHOLE_PHOTO, wholePhoto),
+          writeStateRecord(STORAGE_KEYS.JOURNEY_CHAPTERS, journeyChapters),
+          writeStateRecord(STORAGE_KEYS.MEMORIES_META, memories),
+          writeStateRecord(STORAGE_KEYS.MUSIC_PLAYLIST, musicState),
+        ]);
+
+        await renderProfileUI();
+        await renderWholePhotoUI();
+        await renderJourneyChapters();
+        await renderMusicUI();
+        await renderMemories();
+        showToast('Restored all ./media/ folder defaults!');
+      });
+
+      els.resetAllDataBtn.addEventListener('click', async () => {
+        await clearAllDatabase();
+        profile = { ...DEFAULT_PROFILE };
+        coupleExtras = { ...DEFAULT_COUPLE_EXTRAS };
+        wholePhoto = { ...DEFAULT_WHOLE_PHOTO };
+        journeyChapters = DEFAULT_JOURNEY_CHAPTERS.map((c) => ({ ...c }));
+        memories = createDefaultMemories();
+        musicState = createDefaultMusicState();
+        notes = DEFAULT_NOTES.map((n) => ({ ...n }));
+        currentNoteIndex = 0;
+
+        await renderProfileUI();
+        await renderWholePhotoUI();
+        await renderJourneyChapters();
+        await renderMusicUI();
+        await renderMemories();
+        renderNotes();
+        showToast('All data reset to December 7 defaults.');
+      });
+
+      // Keyboard Shortcuts
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) || '';
+        const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+        if (e.key === 'Escape') {
+          closeJourneyModal();
+          closeLightbox();
+          closeMemoryModal();
+          closeNoteModal();
+          return;
+        }
+        if (typing) return;
+        const map = { '1': 'overview', '2': 'journey', '3': 'couple-song', '4': 'memories', '5': 'notes-backup' };
+        if (map[e.key]) setActiveView(map[e.key], true);
+      });
+
+      // ==================== BOOT APPLICATION ====================
+      async function bootApp() {
+        const [
+          loadedProfile,
+          loadedExtras,
+          loadedWhole,
+          loadedChapters,
+          loadedMemories,
+          loadedPlaylist,
+          loadedNotes,
+          loadedView,
+        ] = await Promise.all([
+          readStateRecord(STORAGE_KEYS.PROFILE, DEFAULT_PROFILE),
+          readStateRecord(STORAGE_KEYS.COUPLE_EXTRAS, DEFAULT_COUPLE_EXTRAS),
+          readStateRecord(STORAGE_KEYS.WHOLE_PHOTO, DEFAULT_WHOLE_PHOTO),
+          readStateRecord(STORAGE_KEYS.JOURNEY_CHAPTERS, DEFAULT_JOURNEY_CHAPTERS),
+          readStateRecord(STORAGE_KEYS.MEMORIES_META, null),
+          readStateRecord(STORAGE_KEYS.MUSIC_PLAYLIST, null),
+          readStateRecord(STORAGE_KEYS.NOTES, DEFAULT_NOTES),
+          readStateRecord(STORAGE_KEYS.ACTIVE_VIEW, 'overview'),
+        ]);
+
+        profile = { ...DEFAULT_PROFILE, ...(loadedProfile || {}) };
+        coupleExtras = { ...DEFAULT_COUPLE_EXTRAS, ...(loadedExtras || {}) };
+        wholePhoto = { ...DEFAULT_WHOLE_PHOTO, ...(loadedWhole || {}) };
+        journeyChapters = Array.isArray(loadedChapters)
+          ? loadedChapters
+          : DEFAULT_JOURNEY_CHAPTERS.map((c) => ({ ...c }));
+        memories = Array.isArray(loadedMemories)
+          ? loadedMemories
+          : createDefaultMemories();
+
+        if (loadedPlaylist && Array.isArray(loadedPlaylist.tracks) && loadedPlaylist.tracks.length >= 2) {
+          musicState = { ...createDefaultMusicState(), ...loadedPlaylist };
+        } else {
+          musicState = createDefaultMusicState();
+        }
+
+        notes = Array.isArray(loadedNotes) && loadedNotes.length
+          ? loadedNotes
+          : DEFAULT_NOTES.map((n) => ({ ...n }));
+
+        setActiveView(loadedView, false);
+        await renderProfileUI();
+        await renderWholePhotoUI();
+        await renderJourneyChapters();
+        await renderMusicUI();
+        await renderMemories();
+        renderNotes();
+        updateSummaryCounters();
+        animateParticles();
+        setInterval(updateCounter, 1000);
+      }
+
+      window.onload = bootApp;
+    })();
+  </script>
+</body>
+</html>
+```
