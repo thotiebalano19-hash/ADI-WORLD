@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Viewport meta tag for responsive layout across mobile, tablet, and desktop -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kusina &amp; Palengke — Weekly Meal Planner, Paano Lutuin &amp; PCOS Guide</title>
+
+  <!-- Google Fonts: Inter for crisp UI & body, Playfair Display for warm editorial headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen flex flex-col selection:bg-rosegold-500 selection:text-obsidian">
+
+  <!-- Toast / Status Notification Banner (replaces alert()) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none no-print"></div>
+
+  <!-- Top Header & Navigation -->
+  <header class="sticky top-0 z-30 border-b border-rosegold-400/20 bg-obsidian/90 backdrop-blur-md no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <!-- Brand Title -->
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-maroon-800 border border-rosegold-400/40 flex items-center justify-center text-rosegold-300 shadow-rosegold-sm shrink-0">
+            <!-- Inline SVG Bowl/Spoon Emblem -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 11h16a1 1 0 0 1 1 1v1a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7v-1a1 1 0 0 1 1-1z" />
+              <path d="M8 11c0-2.5 1.5-4 2-5" />
+              <path d="M12 11c0-2.5 1.5-4 2-5" />
+              <path d="M16 11c0-2.5 1.5-4 2-5" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-tight rosegold-gradient-text">
+              Kusina &amp; Palengke Planner
+            </h1>
+            <p class="text-xs sm:text-sm text-rosegold-200/75">
+              Lingguhang Ulam, Paano Lutuin, PCOS Meal Guide &amp; Market Checklist
+            </p>
+          </div>
+        </div>
+
+        <!-- Storage Controls: Export JSON, Import JSON, Reset Default -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btnOpenAddUlam" class="rosegold-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+            <span>+ Mag-add ng Ulam</span>
+          </button>
+          <button type="button" id="btnExportData" class="px-3 py-2 rounded-xl text-xs sm:text-sm bg-maroon-900 hover:bg-maroon-800 text-rosegold-200 border border-rosegold-400/25 transition cursor-pointer" title="I-export ang data bilang JSON">
+            Export
+          </button>
+          <label class="px-3 py-2 rounded-xl text-xs sm:text-sm bg-maroon-900 hover:bg-maroon-800 text-rosegold-200 border border-rosegold-400/25 transition cursor-pointer" title="Mag-import ng JSON backup">
+            Import
+            <input type="file" id="importFileInput" accept=".json,application/json" class="hidden" />
+          </label>
+          <button type="button" id="btnResetData" class="px-3 py-2 rounded-xl text-xs sm:text-sm bg-maroon-950 hover:bg-red-950/60 text-rosegold-300/80 hover:text-rosegold-200 border border-rosegold-400/20 transition cursor-pointer" title="I-reset sa default recipes at plan">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Navigation Tabs -->
+      <nav aria-label="Main Tabs" class="mt-4 flex gap-2 overflow-x-auto pb-1">
+        <button type="button" data-tab="planner" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer flex items-center gap-2">
+          <span>📅</span>
+          <span>Weekly Meal Planner</span>
+        </button>
+        <button type="button" data-tab="recipes" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer flex items-center gap-2">
+          <span>🍲</span>
+          <span>Recipes &amp; Paano Lutuin</span>
+        </button>
+        <button type="button" data-tab="pcos" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer flex items-center gap-2">
+          <span>🌿</span>
+          <span>PCOS Meal Plan</span>
+        </button>
+        <button type="button" data-tab="grocery" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer flex items-center gap-2">
+          <span>🛒</span>
+          <span>Grocery &amp; Market</span>
+          <span id="groceryBadge" class="ml-0.5 px-2 py-0.5 text-[11px] rounded-full bg-rosegold-500/20 text-rosegold-200 border border-rosegold-400/30">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- =========================================================
+         TAB 1: WEEKLY MEAL PLANNER (Lunes to Linggo)
+    ========================================================== -->
+    <section id="tab-planner" class="tab-panel space-y-6">
+      <div class="glass-panel rounded-2xl p-5 sm:p-6 shadow-rosegold-glow">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <span class="inline-block text-xs uppercase tracking-wider text-rosegold-300/90 font-semibold mb-1">
+              Lunes hanggang Linggo
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">
+              Lingguhang Meal Planner
+            </h2>
+            <p class="text-sm text-rosegold-200/75 mt-1">
+              I-assign ang paboritong ulam mula sa library o maglagay ng sariling meal sa Almusal, Tanghalian, at Hapunan. Awtomatikong nase-save sa browser mo.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" id="btnAutoFillClassic" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-maroon-800 hover:bg-maroon-700 text-rosegold-100 border border-rosegold-400/30 transition cursor-pointer">
+              ✨ Auto-Fill Pinoy Classics
+            </button>
+            <button type="button" id="btnPlanToGrocery" class="rosegold-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+              🛒 Ipadala Lahat ng Sangkap sa Market List
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Day Selector & Quick View Toggle -->
+      <div class="flex items-center justify-between flex-wrap gap-3 lg:hidden">
+        <div class="flex gap-1.5 overflow-x-auto pb-1 w-full" id="mobileDayPills"></div>
+      </div>
+
+      <!-- Responsive Weekly Grid -->
+      <div id="weeklyGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-7 gap-4"></div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: RECIPES & "PAANO LUTUIN" LIBRARY
+    ========================================================== -->
+    <section id="tab-recipes" class="tab-panel hidden space-y-6">
+      <div class="glass-panel rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="inline-block text-xs uppercase tracking-wider text-rosegold-300/90 font-semibold mb-1">
+              Mga Sangkap at Hakbang sa Pagluluto
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">
+              Ulam Library &amp; "Paano Lutuin"
+            </h2>
+            <p class="text-sm text-rosegold-200/75 mt-1">
+              Kasama ang Tinola, Sinigang, Nilaga, Ginisang Sayote, Hamonado, Adobo, PCOS meals, at mga dagdag mong ulam.
+            </p>
+          </div>
+          <button type="button" id="btnOpenAddUlamSecondary" class="rosegold-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm shrink-0 cursor-pointer">
+            + Gumawa ng Bagong Recipe
+          </button>
+        </div>
+
+        <!-- Search & Category Filter Bar -->
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-7 relative">
+            <input
+              type="text"
+              id="recipeSearchInput"
+              placeholder="Maghanap ng ulam o sangkap (hal. tinola, sinigang, sayote, hamonado, adobo, malunggay)..."
+              class="w-full rounded-xl bg-obsidian/80 border border-rosegold-400/25 focus:border-rosegold-400 focus:outline-none px-4 py-2.5 text-sm text-white placeholder-rosegold-200/40"
+            />
+          </div>
+          <div class="sm:col-span-5 flex flex-wrap sm:justify-end gap-2" id="recipeCategoryFilters">
+            <button type="button" data-filter="all" class="filter-chip px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer">Lahat</button>
+            <button type="button" data-filter="Classic" class="filter-chip px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer">Classic Ulam</button>
+            <button type="button" data-filter="PCOS-Friendly" class="filter-chip px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer">PCOS-Friendly</button>
+            <button type="button" data-filter="Custom" class="filter-chip px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer">Aking Dagdag</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recipe Cards Container -->
+      <div id="recipesList" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: PCOS MEAL PLAN
+    ========================================================== -->
+    <section id="tab-pcos" class="tab-panel hidden space-y-6">
+      <div class="glass-panel rounded-2xl p-5 sm:p-6 shadow-rosegold-glow">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="max-w-3xl">
+            <span class="inline-block text-xs uppercase tracking-wider text-rosegold-300 font-semibold mb-1">
+              Balanced Protein • High Fiber • Low-Glycemic Swaps
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">
+              PCOS-Friendly Meal Plan &amp; Gabay
+            </h2>
+            <p class="text-sm text-rosegold-200/80 mt-1.5 leading-relaxed">
+              Nakatuon sa sapat na protina, gulay na mayaman sa fiber, malusog na taba (olive oil, avocado, mani/linga, matabang isda), at mas banayad na bahagi ng kanin o cauliflower/brown rice swap, pati pag-iwas sa labis na matamis na glaze (gaya ng sobrang asukal sa hamonado) kapag nagbabalanse ng blood sugar.
+            </p>
+          </div>
+          <button type="button" id="btnApplyPcosToWeek" class="rosegold-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm shrink-0 cursor-pointer">
+            🌿 Ilagay ang PCOS Plan sa Weekly Planner
+          </button>
+        </div>
+
+        <!-- Supportive Non-Medical Disclaimer -->
+        <div class="mt-4 rounded-xl bg-maroon-950/90 border border-rosegold-400/30 p-3.5 text-xs text-rosegold-200/85 flex items-start gap-2.5">
+          <span class="text-base shrink-0">💡</span>
+          <p>
+            <strong>Paalala (Non-Medical Notice):</strong> Ang meal plan na ito ay gabay lamang para sa balanced at PCOS-conscious na pagkain. Iba-iba ang pangangailangan ng bawat katawan—kumonsulta sa iyong doktor o registered dietitian para sa personalized na payong medikal.
+          </p>
+        </div>
+      </div>
+
+      <!-- 7-Day PCOS Schedule -->
+      <div class="glass-panel rounded-2xl p-5 sm:p-6">
+        <h3 class="font-serif text-xl font-bold text-rosegold-200 mb-4">
+          7-Day PCOS Sample Schedule (Almusal • Tanghalian • Hapunan)
+        </h3>
+        <div id="pcosScheduleGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-7 gap-3.5"></div>
+      </div>
+
+      <!-- PCOS Recipes with Paano Lutuin -->
+      <div class="space-y-4">
+        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">
+          Mga PCOS-Friendly Recipes &amp; Paano Lutuin
+        </h3>
+        <div id="pcosRecipesContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: GROCERY & MARKET CHECKLIST
+    ========================================================== -->
+    <section id="tab-grocery" class="tab-panel hidden space-y-6">
+      <!-- Print Header (only visible when printing) -->
+      <div class="print-only-header hidden mb-4">
+        <h1 style="font-size:20px;font-weight:bold;">Listahan sa Palengke / Grocery</h1>
+        <p style="font-size:12px;">Kusina &amp; Palengke Planner</p>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <span class="inline-block text-xs uppercase tracking-wider text-rosegold-300/90 font-semibold mb-1">
+              Palengke &amp; Supermarket Checklist
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">
+              Grocery &amp; Market List
+            </h2>
+            <p class="text-sm text-rosegold-200/75 mt-1">
+              Magdagdag ng bibilhin, kumuha ng sangkap mula sa alinmang recipe, i-check habang namamalengke, o kopyahin/i-print ang listahan.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print">
+            <button type="button" id="btnCopyGrocery" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-maroon-800 hover:bg-maroon-700 text-rosegold-100 border border-rosegold-400/30 transition cursor-pointer">
+              📋 Copy List
+            </button>
+            <button type="button" id="btnPrintGrocery" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-maroon-800 hover:bg-maroon-700 text-rosegold-100 border border-rosegold-400/30 transition cursor-pointer">
+              🖨️ Print
+            </button>
+            <button type="button" id="btnClearCheckedGrocery" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-maroon-900 hover:bg-maroon-800 text-rosegold-200 border border-rosegold-400/25 transition cursor-pointer">
+              ✓ Alisin ang Nabili Na
+            </button>
+            <button type="button" id="btnClearAllGrocery" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-maroon-950 hover:bg-red-950/60 text-rosegold-300 border border-rosegold-400/20 transition cursor-pointer">
+              Burahin Lahat
+            </button>
+          </div>
+        </div>
+
+        <!-- Add Item Form + Add From Recipe Selector -->
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-4 no-print">
+          <!-- Manual Add Form -->
+          <form id="addGroceryForm" class="lg:col-span-7 rounded-2xl bg-maroon-950/75 border border-rosegold-400/20 p-4 space-y-3">
+            <h3 class="text-sm font-semibold text-rosegold-200">Magdagdag ng Item sa Market List</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <input
+                type="text"
+                id="groceryItemName"
+                required
+                placeholder="Pangalan ng item (hal. Manok, Sayote, Luya)"
+                class="sm:col-span-5 rounded-xl bg-obsidian border border-rosegold-400/25 focus:border-rosegold-400 focus:outline-none px-3.5 py-2 text-sm text-white placeholder-rosegold-200/40"
+              />
+              <input
+                type="text"
+                id="groceryItemQty"
+                placeholder="Dami / Note (hal. 1 kg, 2 tali)"
+                class="sm:col-span-3 rounded-xl bg-obsidian border border-rosegold-400/25 focus:border-rosegold-400 focus:outline-none px-3.5 py-2 text-sm text-white placeholder-rosegold-200/40"
+              />
+              <select
+                id="groceryItemCategory"
+                class="sm:col-span-4 rounded-xl bg-obsidian border border-rosegold-400/25 focus:border-rosegold-400 focus:outline-none px-3 py-2 text-sm text-white"
+              >
+                <option value="Karne, Isda at Manok">Karne, Isda at Manok</option>
+                <option value="Gulay at Prutas">Gulay at Prutas</option>
+                <option value="Pantry at Pampalasa">Pantry at Pampalasa</option>
+                <option value="PCOS Staples">PCOS Staples</option>
+              </select>
+            </div>
+            <button type="submit" class="rosegold-btn px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
+              + Idagdag sa Listahan
+            </button>
+          </form>
+
+          <!-- Add Ingredients From Recipe -->
+          <div class="lg:col-span-5 rounded-2xl bg-maroon-950/75 border border-rosegold-400/20 p-4 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-semibold text-rosegold-200">Kunin ang Sangkap mula sa Ulam</h3>
+              <p class="text-xs text-rosegold-200/65 mt-0.5">
+                Pumili ng ulam upang awtomatikong maisama ang mga sangkap nito sa checklist.
+              </p>
+              <select
+                id="quickRecipeToGrocerySelect"
+                class="mt-2.5 w-full rounded-xl bg-obsidian border border-rosegold-400/25 focus:border-rosegold-400 focus:outline-none px-3 py-2.5 text-sm text-white"
+              ></select>
+            </div>
+            <button type="button" id="btnAddSelectedRecipeIngredients" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-maroon-800 hover:bg-maroon-700 text-rosegold-100 border border-rosegold-400/35 font-semibold transition cursor-pointer">
+              + Idagdag ang mga Sangkap
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categorized Grocery Checklist -->
+      <div id="groceryCategoriesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL 1: ASSIGN ULAM TO WEEKLY SLOT
+  ========================================================== -->
+  <div id="assignModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 no-print">
+    <div class="glass-panel rounded-2xl max-w-md w-full p-6 shadow-rosegold-glow space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <p id="assignModalSubtitle" class="text-xs uppercase tracking-wider text-rosegold-300 font-semibold"></p>
+          <h3 class="font-serif text-xl font-bold text-white">Pumili o Maglagay ng Ulam</h3>
+        </div>
+        <button type="button" id="closeAssignModal" class="text-rosegold-200/70 hover:text-white text-xl px-2 cursor-pointer">&times;</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-rosegold-200 mb-1">Piliin mula sa Ulam Library</label>
+          <select id="assignRecipeSelect" class="w-full rounded-xl bg-obsidian border border-rosegold-400/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rosegold-400"></select>
+        </div>
+
+        <div class="text-center text-xs text-rosegold-200/50">— o magsulat ng custom na pagkain —</div>
+
+        <div>
+          <label class="block text-xs font-medium text-rosegold-200 mb-1">Custom Meal / Snack Name</label>
+          <input
+            type="text"
+            id="assignCustomInput"
+            placeholder="hal. Pandesal + Scrambled Egg + Kape"
+            class="w-full rounded-xl bg-obsidian border border-rosegold-400/30 px-3.5 py-2.5 text-sm text-white placeholder-rosegold-200/35 focus:outline-none focus:border-rosegold-400"
+          />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+        <button type="button" id="clearSlotBtn" class="px-3.5 py-2 rounded-xl text-xs bg-maroon-950 hover:bg-red-950/60 text-rosegold-300 border border-rosegold-400/20 cursor-pointer">
+          I-clear Slot
+        </button>
+        <div class="flex gap-2">
+          <button type="button" id="cancelAssignBtn" class="px-4 py-2 rounded-xl text-xs bg-maroon-900 hover:bg-maroon-800 text-rosegold-200 border border-rosegold-400/25 cursor-pointer">
+            Cancel
+          </button>
+          <button type="button" id="saveAssignBtn" class="rosegold-btn px-4 py-2 rounded-xl text-xs cursor-pointer">
+            I-save sa Plan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: ADD CUSTOM ULAM & "PAANO LUTUIN" RECIPE
+  ========================================================== -->
+  <div id="addUlamModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto no-print">
+    <div class="glass-panel rounded-2xl max-w-2xl w-full p-6 shadow-rosegold-glow my-8 space-y-4">
+      <div class="flex items-center justify-between border-b border-rosegold-400/20 pb-3">
+        <div>
+          <p class="text-xs uppercase tracking-wider text-rosegold-300 font-semibold">Bagong Recipe sa Kusina</p>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Mag-add ng Ulam at Paano Lutuin</h3>
+        </div>
+        <button type="button" id="closeAddUlamModal" class="text-rosegold-200/70 hover:text-white text-2xl px-2 cursor-pointer">&times;</button>
+      </div>
+
+      <form id="addUlamForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-6">
+            <label class="block text-xs font-medium text-rosegold-200 mb-1">Pangalan ng Ulam *</label>
+            <input
+              type="text"
+              id="newUlamName"
+              required
+              placeholder="hal. Pinakbet na May Hipon"
+              class="w-full rounded-xl bg-obsidian border border-rosegold-400/30 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-rosegold-400"
+            />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-medium text-rosegold-200 mb-1">Uri / Kategorya</label>
+            <select id="newUlamCategory" class="w-full rounded-xl bg-obsidian border border-rosegold-400/30 px-3 py-2 text-sm text-white focus:outline-none focus:border-rosegold-400">
+              <option value="Classic">Classic Ulam</option>
+              <option value="PCOS-Friendly">PCOS-Friendly</option>
+              <option value="Custom">Custom Ulam</option>
+            </select>
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-medium text-rosegold-200 mb-1">Oras ng Pagluto</label>
+            <input
+              type="text"
+              id="newUlamTime"
+              placeholder="hal. 35 mins"
+              class="w-full rounded-xl bg-obsidian border border-rosegold-400/30 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-rosegold-400"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-rosegold-200 mb-1">
+            Mga Sangkap (isa bawat linya o naka-comma) *
+          </label>
+          <textarea
+            id="newUlamIngredients"
+            rows="3"
+            required
+            placeholder="500g kalabasa, 1 tali sitaw, 1 piraso ampalaya, 150g hipon, bawang, sibuyas, kamatis, bagoong"
+            class="w-full rounded-xl bg-obsidian border border-rosegold-400/30 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-rosegold-400"
+          ></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-rosegold-200 mb-1">
+            Paano Lutuin (hakbang-hakbang, isa bawat linya) *
+          </label>
+          <textarea
+            id="newUlamSteps"
+            rows="5"
+            required
+            placeholder="1. Igisa ang bawang, sibuyas, at kamatis sa kaunting mantika.&#10;2. Ilagay ang hipon at timplahan ng kaunting bagoong.&#10;3. Idagdag ang kalabasa at kaunting tubig, pakuluan hanggang lumambot.&#10;4. Isunod ang sitaw, okra, at ampalaya; lutuin hanggang maluto pero hindi malata."
+            class="w-full rounded-xl bg-obsidian border border-rosegold-400/30 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-rosegold-400"
+          ></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" id="cancelAddUlamBtn" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-maroon-900 hover:bg-maroon-800 text-rosegold-200 border border-rosegold-400/25 cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="rosegold-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+            I-save ang Recipe
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- External JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
